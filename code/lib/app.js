@@ -597,8 +597,7 @@
     // 단계 줄 맨 앞 활동 이름도 함께 (상단바 공통 nav.js 가 만든 것)
     const nm = document.querySelector('.actname > a');
     if (nm && window.AILAB) {
-      const make = (window.AILAB_MENU || []).find(m => m.id === 'make');
-      const act = make && make.acts.find(a => a.id === mode);
+      const act = (window.AILAB_ACTS || []).find(a => a.id === mode);
       if (act) { nm.textContent = window.AILAB.T(act); document.title = nm.textContent + ' — AI Lab'; }
     }
     $('#exBtnWrap').hidden = isBlock;

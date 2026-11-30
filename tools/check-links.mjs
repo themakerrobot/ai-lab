@@ -1,6 +1,6 @@
 // 화면들이 부르는 파일이 실제로 있는지 본다 (경로를 옮긴 뒤 깨진 링크 찾기)
 //   · 모든 .html 의 href= · src= (바깥 주소 · # · data: 는 뺀다)
-//   · shared/ui/menu.js 의 활동 주소
+//   · shared/ui/menu.js (입구 · 활동) · shared/ui/lessons.js (학생 카드) 의 주소
 //   · JS 의 정적 import (from '...')
 // 실행: node tools/check-links.mjs
 import fs from 'node:fs';
@@ -37,10 +37,11 @@ for (const f of files) {
   }
 }
 
-// 메뉴의 활동 주소 (사이트 맨 위 기준)
-const menuSrc = fs.readFileSync(path.join(ROOT, 'shared/ui/menu.js'), 'utf8');
-for (const m of menuSrc.matchAll(/href:\s*'([^']+)'/g)) check(path.join(ROOT, 'index.html'), m[1]);
-for (const id of ['try', 'teach', 'self', 'make']) check(path.join(ROOT, 'index.html'), id + '/index.html');
+// 입구 · 활동 · 학생 카드 주소 (사이트 맨 위 기준)
+for (const f of ['shared/ui/menu.js', 'shared/ui/lessons.js']) {
+  const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const m of src.matchAll(/href:\s*'([^']+)'/g)) check(path.join(ROOT, 'index.html'), m[1]);
+}
 
 if (miss.length) {
   console.error('없는 파일 ' + miss.length + '개:\n  ' + miss.join('\n  '));

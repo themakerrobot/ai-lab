@@ -2,6 +2,7 @@
 // 수업 화면 — 수업 목록 · 수업 한 장 · 발표 · 학생 수업 참여
 // ═══════════════════════════════════════════════════════════
 // lessons.js · icons.js (· menu.js · nav.js) 다음에 불러온다.
+//   <main id="lesson" data-page="home"></main>   index.html          첫 화면 (입구 둘 + 수업 묶음)
 //   <main id="lesson" data-page="list"></main>   lesson/index.html   선생님 수업 목록
 //   <main id="lesson" data-page="view"></main>   lesson/view.html    수업 한 장 (?n=수업번호)
 //   <main id="lesson" data-page="show"></main>   lesson/show.html    발표 (?n= · ?s=슬라이드 · ?print=1)
@@ -43,7 +44,17 @@
 
   // 학생이 들어오는 주소 (슬라이드에 보여 줄 짧은 글)
   const classUrl = L => href('class/index.html?n=' + L.no);
-  const shortUrl = u => u.replace(/^https?:\/\//, '').replace(/index\.html/, '');
+  // QR — shared/vendor/qrcode (기기 안에서 그린다). 찍히도록 늘 흰 바탕 · 검은 칸 (어둡게에서도 뒤집지 않는다)
+  const qrSVG = url => {
+    if (typeof window.qrcode !== 'function') return '';
+    const qr = window.qrcode(0, 'M');
+    qr.addData(url); qr.make();
+    const n = qr.getModuleCount();
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+    return '<svg class="qr" viewBox="-3 -3 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR">'
+      + '<rect x="-3" y="-3" width="' + (n + 6) + '" height="' + (n + 6) + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  };
 
   // ── 슬라이드 한 장 (1280×720) ──
   function slideHTML(L, it, i, total) {
@@ -51,7 +62,7 @@
     let body = '';
     if (s.t === 'title') {
       body = '<div class="sl-body sl-title"><div><h1>' + esc(T(L)) + '</h1><p>' + esc(T(L.sub)) + '</p>'
-        + '<div class="sl-meta">' + meta(L) + ' · ' + K('수업 번호', 'Lesson') + ' <b>' + L.no + '</b></div></div>'
+        + '<div class="sl-meta">' + meta(L) + '</div></div>'
         + '<div class="sl-art">' + ICON(L.icon) + '</div></div>';
     } else if (s.t === 'ask') {
       body = '<div class="sl-body sl-ask"><span class="sl-lab">' + K('질문', 'Question') + '</span>'
@@ -67,11 +78,11 @@
         + '</ol></div>';
     } else if (s.t === 'join') {
       body = '<div class="sl-body sl-join"><div class="sl-jl"><h2>' + K('이제 각자 기기로', 'Now on your own device') + '</h2><ol>'
-        + '<li><span class="sl-n">1</span>' + K('AI Lab 열기', 'Open AI Lab') + '</li>'
-        + '<li><span class="sl-n">2</span>' + K('수업 참여 누르기', 'Press Join') + '</li>'
-        + '<li><span class="sl-n">3</span>' + K('번호 ' + L.no + ' 넣기', 'Type ' + L.no) + '</li></ol>'
-        + '<div class="sl-url">' + esc(shortUrl(classUrl(L))) + '</div></div>'
-        + '<div class="sl-jr"><small>' + K('수업 번호', 'Lesson number') + '</small><b>' + L.no + '</b></div></div>';
+        + '<li><span class="sl-n">1</span>' + K('카메라 앱을 켜요', 'Open the camera app') + '</li>'
+        + '<li><span class="sl-n">2</span>' + K('QR을 찍어요', 'Point it at the QR') + '</li>'
+        + '<li><span class="sl-n">3</span>' + K('뜨는 주소를 눌러요', 'Tap the link that appears') + '</li></ol>'
+        + '<div class="sl-url">' + K('카메라가 없으면: AI Lab › 수업 참여 › ', 'No camera? AI Lab › Join › ') + esc(T(L)) + '</div></div>'
+        + '<div class="sl-jr">' + qrSVG(classUrl(L)) + '</div></div>';
     } else if (s.t === 'card') {
       const c = card(L, s.n);
       body = '<div class="sl-body sl-card"><div class="sl-big">' + CIRC(c.n) + '</div><div class="sl-ct">'
@@ -95,19 +106,34 @@
   const q = new URLSearchParams(location.search);
   const setTitle = t => { document.title = t + ' — AI Lab'; };
 
+  // ═══ 첫 화면 ═══
+  if (page === 'home') {
+    const DOORS = window.AILAB_DOORS || [];
+    const GROUPS = window.AILAB_LESSON_GROUPS || [];
+    let h = '<div class="sheet-top"><h2>' + K('인공지능 수업', 'AI lessons') + '</h2><p>' + K('보고, 가르치고, 만들어 봐요.', 'Look, teach, then make.') + '</p>'
+      + '<a class="guide-link" href="' + href('guide/index.html') + '"><i class="fa-solid fa-book-open"></i> ' + K('사용 가이드', 'How to use') + '</a></div>';
+    h += '<div class="hm-doors">' + DOORS.map(d => '<a class="hm-door c-' + d.color + '" href="' + href(d.href) + '">' + ICON(d.id)
+      + '<div><small>' + esc(T(d.note)) + '</small><b>' + esc(T(d)) + '</b><span>' + esc(T(d.sub)) + '</span></div></a>').join('') + '</div>';
+    h += '<div class="hm-groups">' + GROUPS.map(g => '<section><h3>' + esc(T(g)) + '</h3><p>' + esc(T(g.sub)) + '</p><ul>'
+      + LESSONS.filter(L => L.group === g.id).map(L => '<li><a href="' + href('lesson/view.html?n=' + L.no) + '">' + esc(T(L)) + '</a></li>').join('')
+      + '</ul></section>').join('') + '</div>';
+    root.innerHTML = '<div class="sheet-wrap"><div class="sheet">' + h + '</div></div>';
+    return;
+  }
+
   // ═══ 선생님 수업 목록 ═══
   if (page === 'list') {
     setTitle(K('수업', 'Lessons'));
     let h = '<div class="sheet-top"><h2>' + K('수업', 'Lessons') + '</h2><p>' + K('슬라이드는 선생님 화면에, 실습은 학생 기기에.', 'Slides on your screen, practice on student devices.') + '</p></div>';
     h += '<div class="ls-how">'
       + [[K('설명', 'Explain'), K('슬라이드를 띄우고 말로 설명해요.', 'Show the slides and talk.')],
-         [K('참여', 'Join'), K('학생은 수업 참여에서 번호를 넣어요.', 'Students type the lesson number in Join.')],
+         [K('참여', 'Join'), K('학생은 QR을 찍거나 수업 참여에서 골라요.', 'Students scan the QR or pick it in Join.')],
          [K('실습', 'Practice'), K('슬라이드 ②번 = 학생 화면 ②번 카드', 'Slide ② = student card ②')]]
         .map((x, k) => '<div><span class="no">' + (k + 1) + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('')
       + '</div><div class="ls-list">';
     const GROUPS = window.AILAB_LESSON_GROUPS || [{ id: undefined }];
     const row = L => {
-      const inner = '<span class="ls-no">' + L.no + '</span>' + ICON(L.icon)
+      const inner = ICON(L.icon)
         + '<div class="ls-t"><b>' + esc(T(L)) + '</b><small>' + esc(T(L.sub)) + '</small></div>'
         + '<div class="ls-m">' + (L.soon ? '<span class="redpen">' + K('준비 중', 'Coming soon') + '</span>' : meta(L, flat(L).length)) + '</div>';
       h += L.soon ? '<div class="ls-row soon c-red">' + inner + '</div>'
@@ -127,27 +153,24 @@
   // ═══ 학생 수업 참여 ═══
   if (page === 'class') {
     const L = q.get('n') ? find(q.get('n')) : null;
-    if (!L || L.soon) {
+    if (!L || L.soon) {                                 // 수업 고르기 (QR 로 오면 바로 아래 카드 화면)
       setTitle(K('수업 참여', 'Join'));
-      const bad = q.get('n') ? (L && L.soon ? K('아직 준비 중인 수업이에요.', 'This lesson is not ready yet.') : K('그런 번호는 없어요. 다시 봐요.', 'No such number. Check again.')) : '';
-      root.innerHTML = '<div class="sheet-wrap"><div class="sheet cj">'
-        + '<form class="cj-box" autocomplete="off"><label for="cjNo">' + K('수업 번호를 넣어요', 'Type the lesson number') + '</label>'
-        + '<div class="cj-row"><input id="cjNo" class="inp" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="' + esc(q.get('n') || '') + '" placeholder="101">'
-        + '<button class="db go" type="submit">' + K('들어가기', 'Go') + '</button></div>'
-        + '<p class="cj-msg">' + (bad ? '<span class="redpen">' + esc(bad) + '</span>' : K('선생님이 알려 준 번호예요.', 'Your teacher will tell you.')) + '</p></form></div></div>';
-      const f = root.querySelector('form'), inp = root.querySelector('#cjNo');
-      f.addEventListener('submit', e => {
-        e.preventDefault();
-        const v = inp.value.replace(/\D/g, '');
-        if (v) location.href = href('class/index.html?n=' + v);
+      const GROUPS = window.AILAB_LESSON_GROUPS || [{ id: undefined }];
+      let h = '<div class="sheet-top"><h2>' + K('수업을 골라요', 'Pick your lesson') + '</h2><p>' + K('선생님이 말한 수업을 눌러요.', 'Tap the lesson your teacher says.') + '</p></div>';
+      GROUPS.forEach(g => {
+        const list = ready().filter(x => x.group === g.id);
+        if (!list.length) return;
+        if (g.id) h += '<h3 class="ls-group">' + esc(T(g)) + '</h3>';
+        h += '<div class="cj-pick">' + list.map(x => '<a class="cj-item c-blue" href="' + href('class/index.html?n=' + x.no) + '">' + ICON(x.icon) + '<b>' + esc(T(x)) + '</b></a>').join('') + '</div>';
       });
-      if (!bad) inp.focus();
+      root.innerHTML = '<div class="sheet-wrap"><div class="sheet">' + h + '</div></div>';
       return;
     }
-    setTitle(K('수업', 'Lesson') + ' ' + L.no + ' · ' + T(L));
-    let h = '<div class="sheet-top"><h2><span class="cl-no">' + L.no + '</span>' + esc(T(L)) + '</h2>'
-      + '<p>' + K('선생님이 말하는 번호를 열어요. 새 탭으로 열려요.', 'Open the number your teacher says. It opens in a new tab.') + '</p>'
-      + '<a class="cl-other" href="' + href('class/index.html') + '">' + K('다른 번호', 'Other number') + '</a></div><div class="cl-cards">';
+    setTitle(T(L));
+    try { localStorage.setItem('ailab-class', String(L.no)); } catch (e) {}   // 활동 화면의 '수업으로' 가 여기로 돌아온다
+    let h = '<div class="sheet-top"><h2>' + esc(T(L)) + '</h2>'
+      + '<p>' + K('선생님이 말하는 번호 카드를 열어요. 새 탭으로 열려요.', 'Open the card number your teacher says. It opens in a new tab.') + '</p>'
+      + '<a class="cl-other" href="' + href('class/index.html') + '">' + K('다른 수업', 'Other lesson') + '</a></div><div class="cl-cards">';
     L.cards.forEach(c => {
       h += '<section class="cl-card' + (c.extra ? ' extra' : '') + '">'
         + '<div class="cl-top"><span class="cl-n">' + CIRC(c.n) + '</span>' + ICON(c.act)
@@ -162,7 +185,7 @@
     return;
   }
 
-  // ── 아래는 수업 한 장 · 발표 — 수업 번호가 있어야 한다 ──
+  // ── 아래는 수업 한 장 · 발표 — 주소에 수업 번호(?n=)가 있어야 한다 ──
   const L = find(q.get('n') || '');
   if (!L || L.soon) {
     root.innerHTML = '<div class="sheet-wrap"><div class="sheet"><div class="sheet-top"><h2>' + K('수업을 찾지 못했어요', 'Lesson not found') + '</h2></div>'
@@ -176,7 +199,7 @@
     setTitle(T(L));
     let h = '<a class="lv-back" href="' + href('lesson/index.html') + '"><i class="fa-solid fa-arrow-left"></i> ' + K('수업 목록', 'Lessons') + '</a>';
     h += '<div class="lv-top">' + ICON(L.icon) + '<div><h2>' + esc(T(L)) + '</h2><p>' + esc(T(L.sub)) + '</p>'
-      + '<div class="lv-meta">' + meta(L, all.length) + ' · ' + K('수업 번호', 'Lesson') + ' <b>' + L.no + '</b></div></div></div>';
+      + '<div class="lv-meta">' + meta(L, all.length) + '</div></div></div>';
     h += '<div class="lv-act">'
       + '<a class="db go" href="' + href('lesson/show.html?n=' + L.no) + '"><i class="fa-solid fa-play"></i> ' + K('발표 시작', 'Present') + '</a>'
       + '<a class="db" target="_blank" rel="noopener" href="' + classUrl(L) + '">' + K('학생 화면', 'Student page') + ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
@@ -197,7 +220,7 @@
     });
 
     // 지도안 — 화면에서도 보이고, '지도안 인쇄' 는 이것만 뽑는다
-    h += '<section class="plan"><h3 class="lv-h">' + K('지도안', 'Lesson plan') + ' <small>' + esc(T(L)) + ' · ' + K('수업 번호', 'Lesson') + ' ' + L.no + ' · ' + meta(L) + '</small></h3>'
+    h += '<section class="plan"><h3 class="lv-h">' + K('지도안', 'Lesson plan') + ' <small>' + esc(T(L)) + ' · ' + meta(L) + '</small></h3>'
       + '<table class="mk-table"><thead><tr><th>' + K('시간', 'Time') + '</th><th>' + K('단계', 'Step') + '</th><th>' + K('슬라이드', 'Slides') + '</th><th>' + K('학생 카드', 'Student cards') + '</th><th>' + K('핵심', 'Key point') + '</th></tr></thead><tbody>';
     k = 0;
     L.phases.forEach(p => {

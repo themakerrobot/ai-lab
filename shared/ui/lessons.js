@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════
 // 수업 — 선생님 수업 목록 · 수업 한 장 · 발표 · 학생 수업 참여가 전부 이것 하나를 읽는다
 // ═══════════════════════════════════════════════════════════
-// 수업 하나 = 수업 번호 하나(no). 학생은 '수업 참여' 에서 이 번호를 넣는다.
+// 수업 하나 = 수업 번호 하나(no) — 주소(?n=)에만 쓴다. 학생은 참여 슬라이드의 QR 을 찍거나 '수업 참여' 에서 고른다.
 //   group  : 수업 목록의 묶음 (AILAB_LESSON_GROUPS)
 //   phases : 수업 흐름. 단계마다 분(min) · 슬라이드(slides) · 핵심 한 줄(key)
 //   cards  : 학생 화면의 실습 카드. 슬라이드의 { t:'card', n:3 } = 학생 화면 ③번 카드
@@ -34,19 +34,19 @@
 
   // 자주 쓰는 실습 카드
   const C = {
-    look: (n, extra) => ({ n, act: 'look', href: 'ai/play.html?m=try&a=look', extra,
+    look: (n, extra) => ({ n, act: 'look', href: 'ai/play.html?a=look', extra,
       ko: '손 · 얼굴 · 몸', en: 'Hand · face · body', what: k('AI가 내 손을 따라와요.', 'AI follows your hand.'), needs: CAM,
       steps: S(['카메라 켜기를 눌러요.', '손을 보여 줘요. 점이 따라와요.', '손가락을 하나씩 접어 봐요.', '왼쪽에서 얼굴 · 몸도 켜 봐요.'],
                ['Press Turn camera on.', 'Show your hand. Dots follow it.', 'Fold your fingers one by one.', 'Turn on face and body on the left.']) }),
-    sound: (n, extra) => ({ n, act: 'sound', href: 'ai/play.html?m=try&a=sound', extra,
+    sound: (n, extra) => ({ n, act: 'sound', href: 'ai/play.html?a=sound', extra,
       ko: '무슨 소리야?', en: 'What sound?', what: k('AI가 소리를 알아맞혀요.', 'AI names the sound.'), needs: MIC,
       steps: S(['마이크를 허용해요.', '박수를 쳐 봐요.', '휘파람 · 말소리도 내 봐요.'],
                ['Allow the microphone.', 'Clap your hands.', 'Try whistling and talking.']) }),
-    bg: (n, extra) => ({ n, act: 'bg', href: 'ai/play.html?m=try&a=bg', extra,
+    bg: (n, extra) => ({ n, act: 'bg', href: 'ai/play.html?a=bg', extra,
       ko: '배경 바꾸기', en: 'New background', what: k('나만 남기고 배경을 바꿔요.', 'Keep you, change the background.'), needs: CAM,
       steps: S(['카메라 켜기를 눌러요.', '아래에서 지우개 · 흐리기를 골라요.', '초록 · 파랑으로도 바꿔 봐요.'],
                ['Press Turn camera on.', 'Pick Eraser or Blur below.', 'Try Green or Blue too.']) }),
-    voice: (n, extra) => ({ n, act: 'voice', href: 'try/voice.html', extra,
+    voice: (n, extra) => ({ n, act: 'voice', href: 'act/voice.html', extra,
       ko: 'AI 목소리', en: 'AI voice', what: k('쓴 글을 AI가 읽어요.', 'AI reads your words aloud.'), needs: SPK,
       steps: S(['하고 싶은 말을 써요.', '읽어 줘요를 눌러요.', '빠르기 · 높낮이를 바꿔 봐요.', '누구 목소리로?에서 목소리를 바꿔요.'],
                ['Write what you want to say.', 'Press Read it.', 'Change speed and pitch.', 'Pick a voice under Whose voice?']) }),
@@ -181,11 +181,11 @@
           k('비슷하면 헷갈려요.', 'Look-alikes confuse AI.')),
       ],
       cards: [C.bg(1),
-        { n: 2, act: 'cloak', href: 'act/color.html?m=try&a=cloak', ko: '투명 망토', en: 'Invisible cloak',
+        { n: 2, act: 'cloak', href: 'act/color.html?a=cloak', ko: '투명 망토', en: 'Invisible cloak',
           what: k('고른 색이 투명해져요.', 'Your chosen color disappears.'), needs: NONE,
           steps: S(['투명 망토가 바로 보여요.', '망토가 사라졌는지 봐요.', '화분은 어떻게 됐는지 봐요.'],
                    ['The cloak view opens right away.', 'Check that the cloak is gone.', 'Look at what happened to the plant.']) },
-        { n: 3, act: 'color', href: 'act/color.html?m=try&a=cloak', ko: '더 가르치기', en: 'Teach it more',
+        { n: 3, act: 'color', href: 'act/color.html?a=cloak', ko: '더 가르치기', en: 'Teach it more',
           what: k('화분은 망토가 아니라고 알려 줘요.', 'Tell AI the plant is not the cloak.'), needs: NONE,
           steps: S(['칠하기를 눌러요.', '망토 아님을 골라요.', '화분 위를 칠해요.', '투명 망토를 눌러 다시 봐요.'],
                    ['Press Paint.', 'Pick Not cloak.', 'Paint over the plant.', 'Press Invisibility cloak to check.']) }] },
@@ -213,7 +213,7 @@
           k('기기 안에서 말해요.', 'It speaks on the device.')),
       ],
       cards: [C.voice(1),
-        { n: 2, act: 'voice', href: 'try/voice.html', ko: '숫자 읽기', en: 'Reading numbers',
+        { n: 2, act: 'voice', href: 'act/voice.html', ko: '숫자 읽기', en: 'Reading numbers',
           what: k('AI가 숫자를 어떻게 읽을까요?', 'How does AI read numbers?'), needs: SPK,
           steps: S(['“1학년”을 써서 들어 봐요.', '“3:30”을 써서 들어 봐요.', '이상하게 읽는 글을 찾아봐요.'],
                    ['Write “1st grade” and listen.', 'Write “3:30” and listen.', 'Find text it reads oddly.']) }] },
@@ -482,13 +482,13 @@
           k('규칙과 차례예요.', 'Rules and order.')),
       ],
       cards: [
-        { n: 1, act: 'flow', href: 'ai/play.html?m=make&a=flow', ko: '규칙 놀이', en: 'Rule game', what: k('“만약 가위면 → 가위!”를 만들어요.', 'Make “if scissors → Scissors!”.'), needs: CAM,
+        { n: 1, act: 'flow', href: 'ai/play.html?a=flow', ko: '규칙 놀이', en: 'Rule game', what: k('“만약 가위면 → 가위!”를 만들어요.', 'Make “if scissors → Scissors!”.'), needs: CAM,
           steps: S(['왼쪽 손 칸을 켜고 내 AI 이름을 골라요.', '카메라 켜기를 눌러요.', '규칙 놀이에서 규칙 만들기를 눌러요.', '칩을 골라 규칙 3개를 만들어요.'],
                    ['Turn on Hand on the left and pick your AI.', 'Press Turn camera on.', 'Press Make a rule in the rule game.', 'Pick chips to make 3 rules.']) },
-        { n: 2, act: 'flow', href: 'ai/play.html?m=make&a=flow', ko: '순서도로 보기', en: 'See the flowchart', what: k('규칙이 그림으로 바뀌어요.', 'Rules become a picture.'), needs: CAM,
+        { n: 2, act: 'flow', href: 'ai/play.html?a=flow', ko: '순서도로 보기', en: 'See the flowchart', what: k('규칙이 그림으로 바뀌어요.', 'Rules become a picture.'), needs: CAM,
           steps: S(['순서도를 눌러요.', '위에서부터 차례로 묻는지 봐요.', '지금 맞는 갈래에 불이 켜져요.', '마름모를 눌러 조건을 바꿔 봐요.'],
                    ['Press Flowchart.', 'See it asks from the top down.', 'The matching branch lights up.', 'Tap a diamond to change the condition.']) },
-        { n: 3, act: 'flow', href: 'ai/play.html?m=make&a=flow', ko: '순서 놀이', en: 'Order game', what: k('①, ② 차례대로 해내요.', 'Do ① then ② in order.'), needs: CAM,
+        { n: 3, act: 'flow', href: 'ai/play.html?a=flow', ko: '순서 놀이', en: 'Order game', what: k('①, ② 차례대로 해내요.', 'Do ① then ② in order.'), needs: CAM,
           steps: S(['순서 놀이를 눌러요.', '할 차례를 정해요.', '차례대로 해내면 성공!'],
                    ['Press Order game.', 'Set the order.', 'Do them in order to win!']) }] },
 

@@ -6,9 +6,10 @@
    ─────────────────────────────────────────────────────────── */
 @import url(../assets/fonts/gowun/gowun.css);
 
-/* ── 1. 메뉴 색 — 지금 어느 메뉴인지 색으로. 킷 컴포넌트가 전부 --acc 를 따르므로 이것만 바꾼다 ── */
+/* ── 1. 색 — 입구 · 활동 묶음마다 펜 색 하나. 킷 컴포넌트가 전부 --acc 를 따르므로 이것만 바꾼다 ──
+   활동 화면은 nav.js 가 body[data-menu] 에 활동 묶음(meet · teach · self · make)을 적는다 */
 :root{ --m:var(--pen-blue); --m-ink:var(--pen-blue-d); --m-soft:#E6EEF6 }   /* #E6EEF6 = 킷 --acc-soft 값 (순환 참조를 피하려고 값으로) */
-body[data-menu="try"]  { --m:var(--pen-red); --m-ink:var(--pen-red); --m-soft:color-mix(in srgb,var(--pen-red) 10%,var(--panel)) }
+body[data-menu="meet"] { --m:var(--pen-red); --m-ink:var(--pen-red); --m-soft:color-mix(in srgb,var(--pen-red) 10%,var(--panel)) }
 body[data-menu="teach"]{ --m:var(--ok);      --m-ink:var(--ok);      --m-soft:var(--ok-soft) }
 body[data-menu="self"] { --m:var(--line-d);  --m-ink:var(--line-d);  --m-soft:color-mix(in srgb,var(--line-d) 9%,var(--panel)) }
 body[data-menu="make"] { --m:var(--pen-blue);--m-ink:var(--pen-blue-d);--m-soft:#E6EEF6 }
@@ -28,7 +29,6 @@ header h1 .logo .out{fill:var(--pen-red)}
 .navlink{height:40px;padding:3px 13px 0;font-size:14.5px;font-weight:700;color:var(--ink3);border-bottom-width:3px}
 .navlink:hover{color:var(--ink);border-bottom-color:var(--line-soft)}
 .navlink.on{color:var(--c);border-bottom-color:var(--c)}
-.navsep{flex:none;width:1px;height:18px;background:var(--line-soft);margin:0 6px}
 .hsp{flex:1}
 #engine{font-size:12px;color:var(--ink3);font-weight:600;white-space:nowrap;margin-right:6px}
 .hbtn{width:30px;height:30px;margin-left:4px;border-color:var(--line-soft);font-weight:700}
@@ -37,7 +37,7 @@ header h1 .logo .out{fill:var(--pen-red)}
 #langToggle{height:30px;margin-left:4px;border:1px solid var(--line-soft);font-weight:700;border-radius:var(--r-s)}
 .mk-main{padding:8px;gap:8px}
 
-/* ── 3. 단계 표시줄 — 맨 앞에 활동 이름 (명조, 메뉴 색) ── */
+/* ── 3. 단계 표시줄 — 맨 앞에 활동 이름 (명조, 활동 색) ── */
 #steps,.steps{border-bottom-color:var(--line-soft);padding:5px 12px;min-height:38px}
 .actname{display:inline-flex;align-items:center;gap:10px;margin-right:14px;flex-shrink:0}
 .actname > a{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--m);text-decoration:none;white-space:nowrap}
@@ -62,7 +62,7 @@ header h1 .logo .out{fill:var(--pen-red)}
 /* 빨간 펜 메모 — 활동지에 손으로 적어 둔 것처럼 */
 .redpen{font-family:var(--serif);font-weight:700;color:var(--pen-red);font-size:15px;line-height:1.3;transform:rotate(-3deg)}
 
-/* ── 5. 학습지 (첫 화면 · 메뉴 화면) ── */
+/* ── 5. 학습지 한 장 (첫 화면 · 수업 화면) ── */
 body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .sheet-wrap{flex:1 0 auto;padding:12px 18px 14px;display:flex}
 .sheet{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-m);box-shadow:var(--shadow);
@@ -70,34 +70,6 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .sheet-top{display:flex;align-items:flex-end;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--line-d);flex-wrap:wrap}
 .sheet-top h2{font-family:var(--serif);font-size:26px;font-weight:700}
 .sheet-top p{font-size:14px;color:var(--ink2);padding-bottom:4px}
-.sheet-top .nm{margin-left:auto;display:flex;gap:18px;font-size:13.5px;color:var(--ink3);padding-bottom:4px}
-.sheet-top .nm span{display:inline-block;width:110px;border-bottom:1px solid var(--line);margin-left:6px;transform:translateY(-3px)}
-.rows{flex:1 0 auto;display:flex;flex-direction:column}
-.srow{flex:1 0 auto;display:grid;grid-template-columns:186px 1fr;border-bottom:1px solid var(--line);min-height:150px}
-.srow:last-child{border-bottom:2px solid var(--line-d)}
-.slab{padding:12px 14px 10px 4px;border-right:1px solid var(--line);display:flex;gap:10px;color:inherit;text-decoration:none}
-.slab .no{font-family:var(--serif);font-size:38px;line-height:.9;font-weight:700;color:var(--c)}
-.slab b{font-family:var(--serif);font-size:19px;display:block;margin-top:2px}
-.slab small{display:block;font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.45}
-.slab em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--c);margin-top:7px;border-bottom:1.5px solid var(--c)}
-.cells{display:flex;min-width:0}
-.cell{flex:1;min-width:0;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  position:relative;color:var(--ink);text-decoration:none;border-radius:var(--r-s)}
-.cell + .cell{border-left:1px dashed var(--line-soft)}
-.cell:hover{background:var(--panel2)}
-.cell:hover .ill{transform:translateY(-2px)}
-.cell b{font-size:14.5px;font-weight:700;text-align:center}
-.cell small{font-size:12px;color:var(--ink3);margin-top:-3px;text-align:center}
-.cell .ring{position:absolute;left:8%;top:5%;width:84%;height:90%;pointer-events:none;overflow:visible}
-.cell .ring path{fill:none;stroke:var(--pen-red);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.cell .first-note{position:absolute;right:-30px;top:6px;z-index:1;text-align:left}
-.wide .cell{flex:none;width:250px}
-.aside{flex:1;display:flex;align-items:center;padding:0 22px;color:var(--ink3);font-size:13px;line-height:1.6;border-left:1px dashed var(--line-soft)}
-.aside b{color:var(--ink2)}
-.srow.doors{min-height:128px}
-.srow.doors .slab .no{display:none}
-.srow.doors .cell .desc{font-size:13px;color:var(--ink2);text-align:center;word-break:keep-all}
-.arrow{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:var(--line)}
 
 /* 그림 (icons.js) */
 .ill{width:76px;height:54px;overflow:visible;transition:transform .15s}
@@ -119,70 +91,26 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .ill .t-code{font-family:var(--mono);font-size:10px}
 .ill .t-code.small{font-size:8.3px;font-weight:400}
 
-/* 메뉴 화면: 한 줄을 크게 */
-.menu-sheet .srow{min-height:0}
-.menu-sheet .cells{flex-wrap:wrap;align-content:center}
-.menu-sheet .cell{flex:0 0 calc(33.33% - 1px);min-height:170px}
-.menu-sheet .cell .ill{width:110px;height:78px}
-.menu-sheet .cell b{font-size:17px}
-.menu-sheet .cell small{font-size:13px}
-
-@media (max-width:1100px){
-  .srow{grid-template-columns:140px 1fr}
-  .slab .no{font-size:30px}
-  .cells{flex-wrap:wrap}
-  .cell{flex:0 0 33.33%;min-height:120px}
-  .cell + .cell{border-left:0}
-  .wide .cell{width:auto;flex:0 0 50%}
-  .aside{flex:0 0 100%;padding:10px 12px;border-left:0}
-  .arrow{display:none}
-}
 
 /* ── 6. 좁은 화면 상단바 ── */
 @media (max-width:900px){ #engine{display:none} .hbtn.hbox span{display:none} .navlink{padding:3px 9px 0;font-size:13.5px} }
 @media (max-width:700px){
-  /* 휴대폰: 위 줄은 로고 + 단추(보관함 · 가이드 · 어둡게 · ? · 한/영), 아래 줄은 메뉴 넷을 똑같은 너비로 */
+  /* 휴대폰: 위 줄은 로고 + 단추(보관함 · 가이드 · 어둡게 · ? · 한/영), 아래 줄은 입구 둘을 똑같은 너비로 */
   header{padding:4px 6px 0;gap:0;height:auto;flex-wrap:wrap;overflow:visible}
   header h1{padding-right:6px;height:34px;display:flex;align-items:center}
   .hbtn{margin-left:3px}
   #fsBtn{display:none}
-  .navsep{display:none}
-  .navlink{order:3;flex:1 0 25%;max-width:25%;height:36px;justify-content:center;padding:3px 2px 0;font-size:13px;white-space:nowrap}
-  header::after{content:"";order:2;flex-basis:100%;height:0}   /* 메뉴 넷은 늘 아래 줄로 */
+  .navlink{order:3;flex:1 0 50%;max-width:50%;height:36px;justify-content:center;padding:3px 2px 0;font-size:13.5px;white-space:nowrap}
+  header::after{content:"";order:2;flex-basis:100%;height:0}   /* 입구 둘은 늘 아래 줄로 */
   #steps,.steps{padding:6px 8px;overflow-x:auto}
   .actname > a{font-size:14.5px}
   .stpline{margin:0 4px;min-width:4px}
   .sheet-wrap{padding:8px}
   .sheet{padding:12px}
-  .srow{grid-template-columns:1fr}
-  .slab{border-right:0;border-bottom:1px dashed var(--line-soft)}
-  .cell{flex:0 0 50%}
-  .menu-sheet .cell{flex:0 0 50%}
-  .sheet-top .nm{display:none}
 }
 
 /* 한국어 줄바꿈은 낱말 단위로 */
-.slab small,.cell b,.cell small,.aside,.sheet-top p,.hint,.how{word-break:keep-all}
-
-/* 메뉴 화면: 위 제목이 이름이니 왼쪽 칸은 빼고, 카드 셋씩 크게 */
-.menu-sheet{align-self:flex-start}
-.menu-sheet .rows{flex:none;border-bottom:2px solid var(--line-d);margin-bottom:4px}
-.menu-sheet .srow{grid-template-columns:1fr;min-height:0;border-bottom:0}
-.menu-sheet .slab{display:none}
-.menu-sheet .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.menu-sheet.ladder .cells{grid-template-columns:1fr 34px 1fr 34px 1fr}
-.menu-sheet .cell{min-height:236px;padding:22px 18px 18px;gap:6px;border-left:0;border-bottom:1px dashed var(--line-soft);justify-content:flex-start}
-.menu-sheet .cell + .cell{border-left:0}
-.menu-sheet .cells > :not(:nth-child(3n+1)){border-left:1px dashed var(--line-soft)}
-.menu-sheet.ladder .cells > *{border-left:0 !important}
-.menu-sheet .cell .ill{width:132px;height:94px;margin-bottom:8px}
-.menu-sheet .cell b{font-size:18px}
-.menu-sheet .cell .desc{font-size:14.5px;color:var(--ink2);text-align:center;line-height:1.5;word-break:keep-all;max-width:260px}
-.menu-sheet .cell small{margin-top:auto;padding-top:6px;font-size:12.5px}
-.menu-sheet .aside{border-left:1px dashed var(--line-soft);border-bottom:1px dashed var(--line-soft);font-size:14.5px;padding:22px}
-.menu-sheet .wide .cell{width:auto}
-.sheet-wrap:has(.menu-sheet){align-items:flex-start}
-@media (max-width:900px){ .menu-sheet .cells,.menu-sheet.ladder .cells{grid-template-columns:1fr 1fr} .menu-sheet .arrow{display:none} }
+.sheet-top p,.hint,.how{word-break:keep-all}
 
 /* 글 속 링크 */
 .hint a,.stnote a,.how a{color:var(--acc-ink);font-weight:700;text-underline-offset:2px}
@@ -193,13 +121,13 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .sec2 .st,.st{font-size:13px}
 .pan > .pb{font-size:13.5px}
 
-/* ── 8. 상단바는 아래로 내려도 남는다 (학습지 · 메뉴 화면, 폰에서 길어진 활동 화면) ── */
+/* ── 8. 상단바는 아래로 내려도 남는다 (수업 화면, 폰에서 길어진 활동 화면) ── */
 header{position:sticky;top:0;z-index:60}
 /* 킷은 좁은 화면에서 html · body 둘 다 overflow:auto 로 둔다 — 그러면 body 가 (안 움직이는) 스크롤 칸이 되어
    sticky 가 body 에 붙어 버린다. 스크롤은 문서(html)만 하게 body 는 visible 로 */
 @media (max-width:1100px){ body{overflow:visible} }
 
-/* 첫 화면 학습지 오른쪽 위 — 사용 가이드 */
+/* 첫 화면 오른쪽 위 — 사용 가이드 */
 .guide-link{font-size:13px;font-weight:700;color:var(--pen-blue-d);text-decoration:none;padding-bottom:4px;white-space:nowrap}
 .guide-link:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){ .hbtn.hbox span{display:none} }

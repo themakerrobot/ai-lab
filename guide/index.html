@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사용 가이드 — AI Lab</title>
-<meta name="description" content="AI Lab 사용 가이드: 준비물, 화면 읽는 법, 메뉴별 활동, 예상 결과, 보관함, 수업에서 쓰기, 안 될 때.">
+<meta name="description" content="AI Lab 사용 가이드: 준비물, 화면 읽는 법, 수업 묶음별 활동, 예상 결과, 보관함, 수업에서 쓰기, 안 될 때.">
 <link rel="icon" href="../shared/assets/img/favicon.png" sizes="64x64">
 <link rel="icon" type="image/svg+xml" href="../shared/assets/img/favicon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -44,6 +44,7 @@
   .doc kbd{font-family:inherit;font-weight:800;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--panel)}
   .doc table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14.5px}
   .doc th{background:var(--panel2);font-size:13px;color:var(--ink3);font-weight:700;text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+  .doc tr.grp td{padding-top:14px;font-family:var(--serif);color:var(--pen-red);border-bottom:1.5px solid var(--line)}
   .doc td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.6;color:var(--ink2);word-break:keep-all}
   .doc td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
   .doc figure{margin:14px 0 18px}
@@ -85,7 +86,7 @@
     <b>목차</b>
     <a href="#prep"><span>1</span>처음 쓰기 전에</a>
     <a href="#screen"><span>2</span>화면 읽는 법</a>
-    <a href="#try"><span>3</span>체험하기</a>
+    <a href="#try"><span>3</span>AI 만나기</a>
     <a href="#teach"><span>4</span>가르치기</a>
     <a href="#self"><span>5</span>스스로 배우기</a>
     <a href="#result"><span>6</span>예상 결과</a>
@@ -99,11 +100,11 @@
   <article class="doc" data-lang="ko">
     <div class="doc-top">
       <h1>AI Lab 사용 가이드</h1>
-      <p>보고, 가르치고, 만들어 보는 인공지능 학습지</p>
+      <p>보고, 가르치고, 만들어 보는 인공지능 수업</p>
     </div>
     <p class="lead">AI Lab 은 인공지능을 <b>보고, 가르치고, 만들어 보는</b> 웹 도구예요.
       주소 하나로 열리고, 설치 · 가입 · 요금이 없어요. <a class="go" href="../index.html">첫 화면 열기 <i class="fa-solid fa-arrow-right"></i></a></p>
-    <figure><img src="img/home.png" alt="첫 화면 — 인공지능 학습지"><figcaption>첫 화면 — 인공지능 학습지</figcaption></figure>
+    <figure><img src="img/home.png" alt="첫 화면 — 수업 · 수업 참여"><figcaption>첫 화면 — 선생님은 수업, 학생은 수업 참여</figcaption></figure>
 
     <!-- 1 -->
     <section class="gsec" id="prep">
@@ -119,8 +120,8 @@
       <h3><i class="fa-solid fa-list-check"></i>먼저 확인할 것 (5분)</h3>
       <ul class="check">
         <li>쓰는 PC 에서 AI Lab 이 열리는지</li>
-        <li>카메라를 쓰는 날이면: <b>체험하기 → 손 · 얼굴 · 몸</b> → <b>카메라 켜기</b> → 브라우저가 물으면 <b>허용</b></li>
-        <li>소리를 쓰는 날이면: <b>체험하기 → AI 목소리</b> → <b>읽어 줘요</b> 를 눌러 소리가 나는지</li>
+        <li>카메라를 쓰는 날이면: <b>수업 참여 → 가위바위보 AI 만들기 → ① 열기</b> → <b>카메라 켜기</b> → 브라우저가 물으면 <b>허용</b></li>
+        <li>소리를 쓰는 날이면: <b>수업 참여 → 말하는 AI → ① 열기</b> → <b>읽어 줘요</b> 를 눌러 소리가 나는지</li>
         <li>처음 여는 활동은 파일을 받느라 몇 초~수십 초 걸려요 (손 인식 약 20MB · 파이썬 약 13MB). 미리 한 번 열어 두면 빨라요</li>
       </ul>
       <div class="note"><p><b>개인정보</b> — 사진 · 영상 · 소리 · 글은 <b>쓰는 기기 밖으로 나가지 않아요.</b> 학습과 계산이 모두 브라우저 안에서 이뤄지고, 서버로 보내는 데이터가 없어요. 목소리도 기기 안 목소리만 써요.</p></div>
@@ -132,8 +133,8 @@
       <h3><i class="fa-solid fa-window-maximize"></i>상단바 — 어느 화면에서나 같아요</h3>
       <table>
         <tr><th>자리</th><th>하는 일</th></tr>
-        <tr><td>파이보 · AI Lab</td><td>누르면 첫 화면(학습지)으로</td></tr>
-        <tr><td>메뉴 넷</td><td><b>체험하기 · 가르치기 · 스스로 배우기 · 만들기</b>. 지금 메뉴는 색 밑줄로 불이 켜져요 (빨강 · 초록 · 갈색 · 남색)</td></tr>
+        <tr><td>로고 · AI Lab</td><td>누르면 첫 화면으로</td></tr>
+        <tr><td>수업 · 수업 참여</td><td><b>수업</b>은 선생님(수업 고르기 · 발표), <b>수업 참여</b>는 학생(실습 카드). 지금 화면은 색 밑줄로 불이 켜져요</td></tr>
         <tr><td>상태 글</td><td>예: "인터넷 없이 이 컴퓨터에서 배워요", "파이썬 준비 중…"</td></tr>
         <tr><td>보관함</td><td>가르친 AI · 운전 AI · 코딩 작품을 모아 보는 곳</td></tr>
         <tr><td>가이드</td><td>이 안내 페이지</td></tr>
@@ -143,15 +144,19 @@
         <tr><td>EN / 한</td><td>영어 화면 ↔ 한국어 화면</td></tr>
       </table>
       <p>화면을 아래로 내려도 상단바는 맨 위에 남아요.</p>
-      <h3><i class="fa-solid fa-table-cells-large"></i>첫 화면 · 메뉴 화면</h3>
+      <h3><i class="fa-solid fa-table-cells-large"></i>첫 화면 · 수업 화면</h3>
       <ul>
-        <li><b>첫 화면</b>은 학습지 한 장이에요. 1 체험하기 → 2 가르치기 → 3 스스로 배우기 → 4 만들기 순서로 놓여 있고, 그림을 누르면 그 활동이 열려요. 빨간 펜 <b>"처음이면 여기부터!"</b>가 첫 활동을 짚어요.</li>
-        <li><b>메뉴 화면</b>(상단바 메뉴를 누르면)은 그 메뉴의 활동 카드를 한 줄 설명과 함께 보여 줘요.</li>
+        <li><b>첫 화면</b>에는 입구 둘(선생님 <b>수업</b> · 학생 <b>수업 참여</b>)과 수업 17개가 묶음별로 있어요.</li>
+        <li><b>수업 한 장</b>(수업을 누르면): <b>발표 시작 · 학생 화면 · 지도안 인쇄 · 슬라이드 인쇄</b> 단추, 단계별 분과 슬라이드, 단계마다 <b>핵심</b> 한 줄, 맨 아래 지도안 표가 있어요.</li>
+        <li><b>발표</b>: 전체 화면 슬라이드예요. <b>← →</b> · 클릭 · 밀기로 넘기고, <b>F</b> 전체화면, <b>Esc</b> 수업 화면으로.</li>
+        <li><b>수업 참여</b>(학생): 참여 슬라이드의 <b>QR</b>을 기기 카메라로 찍으면 그 수업의 실습 카드가 열려요. 카메라가 없으면 수업 참여에서 수업 그림을 눌러요.</li>
+        <li>슬라이드의 <b>②번 카드</b> = 학생 화면의 <b>②번 카드</b>. 카드의 <b>열기</b>를 누르면 활동이 새 탭으로 열리고, 카드 화면은 그대로 남아요.</li>
       </ul>
-      <figure><img src="img/menu-try.png" alt="메뉴 화면 — 체험하기" loading="lazy"><figcaption>메뉴 화면 — 체험하기</figcaption></figure>
+      <figure><img src="img/lesson.png" alt="수업 한 장" loading="lazy"><figcaption>수업 한 장 — 발표 · 학생 화면 · 지도안</figcaption></figure>
+      <figure><img src="img/class.png" alt="수업 참여 — 실습 카드" loading="lazy"><figcaption>수업 참여 — 실습 카드</figcaption></figure>
       <h3><i class="fa-solid fa-person-chalkboard"></i>활동 화면</h3>
       <ul>
-        <li>상단바 아래 줄 맨 앞에 <b>활동 이름</b>, 옆에 <b>단계(1 · 2 · 3 …)</b>가 있어요. 지금 단계에 불이 켜져요. 활동 이름을 누르면 메뉴 화면으로 돌아가요.</li>
+        <li>상단바 아래 줄 맨 앞에 <b>활동 이름</b>, 옆에 <b>단계(1 · 2 · 3 …)</b>가 있어요. 지금 단계에 불이 켜져요. 활동 이름을 누르면 마지막으로 연 수업 참여 화면으로 돌아가요.</li>
         <li>화면은 <b>왼쪽(준비) · 가운데(보기 · 하기) · 오른쪽(배우기 · 결과)</b> 세 칸이에요.</li>
         <li>아직 누를 수 없는 주 단추는 <b>점선</b>으로 보여요 (예: 장면이 모자랄 때의 "배우기 시작").</li>
         <li>빨간 손글씨 메모는 지금 해 볼 것을 알려 주는 안내예요.</li>
@@ -160,7 +165,7 @@
 
     <!-- 3 -->
     <section class="gsec c-red" id="try">
-      <h2><span class="no">3</span>체험하기 <small>배우지 않아도 AI 가 알아봐요</small></h2>
+      <h2><span class="no">3</span>AI 만나기 <small>배우지 않아도 AI 가 알아봐요</small></h2>
       <p>처음 5~10분 놀이로 좋아요.</p>
       <table>
         <tr><th>활동</th><th>하는 것</th><th>준비물</th></tr>
@@ -356,20 +361,43 @@
 
     <!-- 8 -->
     <section class="gsec" id="plan">
-      <h2><span class="no">9</span>수업에서 쓰기 <small>흐름 예시 · 한 차시 40~45분</small></h2>
+      <h2><span class="no">9</span>수업에서 쓰기 <small>수업 17개 · 한 수업 40분</small></h2>
+      <h3><i class="fa-solid fa-person-chalkboard"></i>수업 차례</h3>
+      <ol>
+        <li><b>수업</b>에서 수업을 고르고 <b>발표 시작</b>. 처음 5분은 기기를 덮고 질문으로 열어요.</li>
+        <li><b>이제 각자 기기로</b> 슬라이드에서 학생은 QR을 찍어 들어와요. 들어온 뒤에는 선생님 화면을 봐요.</li>
+        <li>슬라이드가 <b>학생 화면 ①번 카드</b>를 짚으면, 학생은 그 카드의 단계대로 하고 <b>열기</b>를 눌러요.</li>
+        <li>단계마다 <b>핵심</b> 한 줄로 정리해요. 지도안 표에 시간 · 슬라이드 · 카드 · 핵심이 한 줄씩 있어요.</li>
+      </ol>
+      <div class="note"><p>점선 테두리 카드는 <b>먼저 끝낸 사람</b> 용이에요. 운전 · AI 눈은 ① ② 두 수업으로 나눴어요.</p></div>
+      <h3><i class="fa-solid fa-list"></i>수업 17개</h3>
       <table>
-        <tr><th>차시</th><th>흐름</th></tr>
-        <tr><td>1</td><td><b>체험하기</b>(10분: 손 · 얼굴 · 몸, 무슨 소리야?) → <b>내 AI 만들기</b>: 가위 · 바위 · 보 종류 만들기 · 예시 모으기 · 배우기 · 시험하기 · 저장</td></tr>
-        <tr><td>2</td><td><b>순서도 놀이</b>: 저장한 가위바위보 AI 로 "가위면 → '가위!'라고 말하기" 규칙 3개 → 순서도로 보며 "위에서부터 차례로 묻는다" 이해</td></tr>
-        <tr><td>3</td><td><b>블록</b>: 같은 놀이를 블록으로 — 내 AI 블록 + 조건 + AI 목소리로 말하기 → 코드 탭으로 파이썬 엿보기</td></tr>
-        <tr><td>4</td><td><b>운전 따라 배우기</b>: 곧게만 가르치기 vs 골고루 가르치기 비교, 빨간 펜이 짚는 데이터 편향</td></tr>
-        <tr><td>5</td><td><b>청소 로봇</b>: 상 · 벌점을 바꾸며 가르치기와 무엇이 다른지</td></tr>
-        <tr><td>6</td><td><b>공정한 AI?</b>: 기록이 틀리면 AI 도 틀린다 — 데이터 윤리</td></tr>
+        <tr><th>수업</th><th>쓰는 활동</th><th>대상</th></tr>
+        <tr class="grp"><td colspan="3"><b>AI 만나기</b></td></tr>
+        <tr><td>가위바위보 AI 만들기</td><td>손 · 얼굴 · 몸 · 무슨 소리야? · 내 AI 만들기</td><td>초등 저학년부터</td></tr>
+        <tr><td>소리를 알아듣는 AI</td><td>무슨 소리야? · 내 AI 만들기</td><td>초등 저학년부터</td></tr>
+        <tr><td>표정을 읽는 AI</td><td>손 · 얼굴 · 몸 · 내 AI 만들기</td><td>초등 저학년부터</td></tr>
+        <tr><td>나만 남기는 AI</td><td>배경 바꾸기 · 투명 망토 · 색 로봇</td><td>초등 저학년부터</td></tr>
+        <tr><td>말하는 AI</td><td>AI 목소리</td><td>초등 저학년부터</td></tr>
+        <tr class="grp"><td colspan="3"><b>가르치기</b></td></tr>
+        <tr><td>운전 따라 배우기 ①</td><td>운전 따라 배우기</td><td>초등 저학년부터</td></tr>
+        <tr><td>운전 따라 배우기 ②</td><td>운전 따라 배우기</td><td>초등 중학년부터</td></tr>
+        <tr><td>AI 눈 들여다보기 ①</td><td>AI 눈 들여다보기</td><td>초등 중학년부터</td></tr>
+        <tr><td>AI 눈 들여다보기 ②</td><td>AI 눈 들여다보기</td><td>초등 중학년부터</td></tr>
+        <tr><td>색을 배우는 로봇</td><td>색 로봇</td><td>초등 저학년부터</td></tr>
+        <tr><td>글을 잇는 AI</td><td>글 이어 쓰기</td><td>초등 중학년부터</td></tr>
+        <tr><td>공정한 AI?</td><td>공정한 AI?</td><td>초등 중학년부터</td></tr>
+        <tr class="grp"><td colspan="3"><b>스스로 배우기</b></td></tr>
+        <tr><td>청소 로봇</td><td>청소 로봇</td><td>초등 저학년부터</td></tr>
+        <tr><td>진화하는 생물</td><td>진화하는 생물</td><td>초등 중학년부터</td></tr>
+        <tr class="grp"><td colspan="3"><b>만들기</b></td></tr>
+        <tr><td>규칙으로 놀아요</td><td>순서도 놀이</td><td>초등 저학년부터</td></tr>
+        <tr><td>블록으로 말하는 AI</td><td>블록 코딩</td><td>초등 중학년부터</td></tr>
+        <tr><td>파이썬 첫걸음</td><td>파이썬</td><td>초등 고학년부터</td></tr>
       </table>
       <ul>
-        <li>혼자 해 볼 때도 이 차례(체험 → 가르치기 → 만들기)를 따라가면 돼요.</li>
-        <li>저학년: 체험하기 → 내 AI 만들기 → 순서도 놀이까지만으로도 충분해요.</li>
-        <li>고학년 · 중학생: 블록 → 파이썬, AI 눈 · 글 이어 쓰기 · 진화로 넓혀요.</li>
+        <li>대상 학년은 권장이에요. 저학년은 AI 만나기 → 가위바위보 AI → 규칙으로 놀아요까지만으로도 충분해요.</li>
+        <li>저장한 AI 는 만들기 수업(규칙 · 블록 · 파이썬)에서 이름으로 골라 다시 써요.</li>
       </ul>
     </section>
 
@@ -395,13 +423,13 @@
     <b>Contents</b>
     <a href="#en-prep"><span>1</span>Before you start</a>
     <a href="#en-screen"><span>2</span>Reading the screen</a>
-    <a href="#en-try"><span>3</span>Try</a>
+    <a href="#en-try"><span>3</span>Meet AI</a>
     <a href="#en-teach"><span>4</span>Teach</a>
     <a href="#en-self"><span>5</span>Self-learning</a>
     <a href="#en-result"><span>6</span>Expected results</a>
     <a href="#en-make"><span>7</span>Make</a>
     <a href="#en-box"><span>8</span>My box</a>
-    <a href="#en-plan"><span>9</span>Lesson flow</a>
+    <a href="#en-plan"><span>9</span>Running lessons</a>
     <a href="#en-help"><span>10</span>Troubleshooting</a>
     <button type="button" class="db print" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
   </nav>
@@ -409,11 +437,11 @@
   <article class="doc" data-lang="en" hidden lang="en">
     <div class="doc-top">
       <h1>AI Lab Guide</h1>
-      <p>An AI worksheet: watch it, teach it, build with it</p>
+      <p>AI lessons: watch it, teach it, build with it</p>
     </div>
     <p class="lead">AI Lab is a web tool for <b>watching, teaching and building with</b> artificial intelligence.
       It opens from one address — no install, no sign-up, no fee. <a class="go" href="../index.html">Open the home page <i class="fa-solid fa-arrow-right"></i></a></p>
-    <figure><img src="img/en/home.png" alt="Home — the AI worksheet"><figcaption>Home — the AI worksheet</figcaption></figure>
+    <figure><img src="img/en/home.png" alt="Home — Lessons · Join"><figcaption>Home — teachers open Lessons, students open Join</figcaption></figure>
 
     <section class="gsec" id="en-prep">
       <h2><span class="no">1</span>Before you start</h2>
@@ -428,8 +456,8 @@
       <h3><i class="fa-solid fa-list-check"></i>Check first (5 min)</h3>
       <ul class="check">
         <li>AI Lab opens on the PC you will use</li>
-        <li>Camera day: <b>Try → Hand · face · body</b> → <b>Turn camera on</b> → <b>Allow</b> when the browser asks</li>
-        <li>Sound day: <b>Try → AI voice</b> → press <b>Read it</b> and listen</li>
+        <li>Camera day: <b>Join → Rock-paper-scissors AI → Open ①</b> → <b>Turn camera on</b> → <b>Allow</b> when the browser asks</li>
+        <li>Sound day: <b>Join → AI that speaks → Open ①</b> → press <b>Read it</b> and listen</li>
         <li>The first time an activity opens it downloads files (hand tracking about 20 MB · Python about 13 MB). Open it once beforehand</li>
       </ul>
       <div class="note"><p><b>Privacy</b> — photos, video, sound and text <b>never leave the device.</b> Training and inference run inside the browser; nothing is sent to a server. Voices are on-device only.</p></div>
@@ -440,8 +468,8 @@
       <h3><i class="fa-solid fa-window-maximize"></i>Top bar — the same on every screen</h3>
       <table>
         <tr><th>Part</th><th>What it does</th></tr>
-        <tr><td>Pibo · AI Lab</td><td>Back to the home page</td></tr>
-        <tr><td>Four menus</td><td><b>Try · Teach · Self-learning · Make</b>. The current menu is underlined in its color (red · green · brown · navy)</td></tr>
+        <tr><td>Logo · AI Lab</td><td>Back to the home page</td></tr>
+        <tr><td>Lessons · Join</td><td><b>Lessons</b> is for teachers (pick · present), <b>Join</b> is for students (practice cards). The current one is underlined in color</td></tr>
         <tr><td>Status text</td><td>e.g. "Learns on this computer, no internet", "Preparing Python…"</td></tr>
         <tr><td>My box</td><td>Your taught AIs, driving AIs and code projects</td></tr>
         <tr><td>Guide</td><td>This page</td></tr>
@@ -451,15 +479,19 @@
         <tr><td>EN / 한</td><td>English ↔ Korean</td></tr>
       </table>
       <p>The top bar stays at the top when you scroll.</p>
-      <h3><i class="fa-solid fa-table-cells-large"></i>Home · menu pages</h3>
+      <h3><i class="fa-solid fa-table-cells-large"></i>Home · lesson pages</h3>
       <ul>
-        <li><b>Home</b> is one worksheet: 1 Try → 2 Teach → 3 Self-learning → 4 Make. Click a picture to open that activity. The red-pen note <b>"Start here!"</b> points to the first one.</li>
-        <li><b>Menu pages</b> (click a menu in the top bar) list the activity cards with a one-line description.</li>
+        <li><b>Home</b> has two doors (teacher <b>Lessons</b> · student <b>Join</b>) and the 17 lessons grouped by theme.</li>
+        <li><b>A lesson page</b> (click a lesson): <b>Present · Student page · Print plan · Print slides</b>, the steps with minutes and slides, one <b>key point</b> per step, and the lesson plan table at the bottom.</li>
+        <li><b>Present</b>: full-screen slides. Move with <b>← →</b>, a click or a swipe; <b>F</b> full screen, <b>Esc</b> back to the lesson.</li>
+        <li><b>Join</b> (students): scan the <b>QR</b> on the join slide with the device camera to open that lesson’s practice cards. No camera? Tap the lesson picture in Join.</li>
+        <li><b>Card ②</b> on a slide = <b>card ②</b> on the student page. <b>Open</b> starts the activity in a new tab; the card page stays.</li>
       </ul>
-      <figure><img src="img/en/menu-try.png" alt="Menu page — Try" loading="lazy"><figcaption>Menu page — Try</figcaption></figure>
+      <figure><img src="img/en/lesson.png" alt="A lesson page" loading="lazy"><figcaption>A lesson page — present · student page · plan</figcaption></figure>
+      <figure><img src="img/en/class.png" alt="Join — practice cards" loading="lazy"><figcaption>Join — practice cards</figcaption></figure>
       <h3><i class="fa-solid fa-person-chalkboard"></i>Activity screens</h3>
       <ul>
-        <li>Below the top bar: the <b>activity name</b>, then the <b>steps (1 · 2 · 3 …)</b>. The current step lights up. Click the name to go back to the menu.</li>
+        <li>Below the top bar: the <b>activity name</b>, then the <b>steps (1 · 2 · 3 …)</b>. The current step lights up. Click the name to go back to the last lesson you joined.</li>
         <li>Three columns: <b>left (prepare) · middle (watch · do) · right (learn · results)</b>.</li>
         <li>A main button you can't press yet is <b>dashed</b> (e.g. "Start teaching" before there are enough scenes).</li>
         <li>Red handwritten notes tell you what to try now.</li>
@@ -467,7 +499,7 @@
     </section>
 
     <section class="gsec c-red" id="en-try">
-      <h2><span class="no">3</span>Try <small>AI recognises things without being taught</small></h2>
+      <h2><span class="no">3</span>Meet AI <small>AI recognises things without being taught</small></h2>
       <p>Good for the first 5–10 minutes.</p>
       <table>
         <tr><th>Activity</th><th>What happens</th><th>Needs</th></tr>
@@ -601,7 +633,7 @@
 
     <section class="gsec c-blue" id="en-make">
       <h2><span class="no">7</span>Make <small>Build things with the AI you taught</small></h2>
-      <p>Use your taught AIs and the recognisers from Try as materials. Three steps, easiest first.</p>
+      <p>Use your taught AIs and the recognisers from Meet AI as materials. Three steps, easiest first.</p>
       <h3><i class="fa-solid fa-diagram-project"></i>① Flow play</h3>
       <figure><img src="img/en/flow.png" alt="Flow play" loading="lazy"><figcaption>Flow play — the branch that matches now lights up</figcaption></figure>
       <ul>
@@ -648,20 +680,43 @@
     </section>
 
     <section class="gsec" id="en-plan">
-      <h2><span class="no">9</span>Lesson flow <small>example · 40–45 min each</small></h2>
+      <h2><span class="no">9</span>Running lessons <small>17 lessons · 40 min each</small></h2>
+      <h3><i class="fa-solid fa-person-chalkboard"></i>How a lesson runs</h3>
+      <ol>
+        <li>Pick a lesson in <b>Lessons</b> and press <b>Present</b>. Keep devices closed for the first 5 minutes and open with a question.</li>
+        <li>On the <b>Now on your own device</b> slide, students scan the QR. After joining, they look at the teacher’s screen.</li>
+        <li>When a slide points to <b>student card ①</b>, students follow that card’s steps and press <b>Open</b>.</li>
+        <li>Close each step with its <b>key point</b>. The lesson plan table lists time · slides · cards · key point per step.</li>
+      </ol>
+      <div class="note"><p>Dashed cards are for <b>early finishers</b>. Driving and Inside AI eyes are split into two lessons (① ②).</p></div>
+      <h3><i class="fa-solid fa-list"></i>The 17 lessons</h3>
       <table>
-        <tr><th>#</th><th>Flow</th></tr>
-        <tr><td>1</td><td><b>Try</b> (10 min: hands · face · body, what sound?) → <b>My AI</b>: rock · paper · scissors classes, collect, learn, test, save</td></tr>
-        <tr><td>2</td><td><b>Flow play</b>: with the saved RPS AI, 3 rules like "if scissors → say 'scissors!'" → read the flowchart: "it asks from the top, in order"</td></tr>
-        <tr><td>3</td><td><b>Blocks</b>: the same game in blocks — my-AI block + if + say with AI voice → peek at Python in the Code tab</td></tr>
-        <tr><td>4</td><td><b>Learn to drive</b>: straight-only vs varied teaching; the red pen points to data bias</td></tr>
-        <tr><td>5</td><td><b>Cleaning robot</b>: change rewards and penalties; how is it different from teaching?</td></tr>
-        <tr><td>6</td><td><b>Fair AI?</b>: wrong records make a wrong AI — data ethics</td></tr>
+        <tr><th>Lesson</th><th>Activities</th><th>Level</th></tr>
+        <tr class="grp"><td colspan="3"><b>Meet AI</b></td></tr>
+        <tr><td>Rock-paper-scissors AI</td><td>Hand · face · body · What sound? · Make my AI</td><td>Lower elementary up</td></tr>
+        <tr><td>AI that hears</td><td>What sound? · Make my AI</td><td>Lower elementary up</td></tr>
+        <tr><td>AI that reads faces</td><td>Hand · face · body · Make my AI</td><td>Lower elementary up</td></tr>
+        <tr><td>AI that cuts me out</td><td>New background · Invisible cloak · Color robot</td><td>Lower elementary up</td></tr>
+        <tr><td>AI that speaks</td><td>AI voice</td><td>Lower elementary up</td></tr>
+        <tr class="grp"><td colspan="3"><b>Teach</b></td></tr>
+        <tr><td>Learn to drive ①</td><td>Learn to drive</td><td>Lower elementary up</td></tr>
+        <tr><td>Learn to drive ②</td><td>Learn to drive</td><td>Middle elementary up</td></tr>
+        <tr><td>Inside AI eyes ①</td><td>Inside AI eyes</td><td>Middle elementary up</td></tr>
+        <tr><td>Inside AI eyes ②</td><td>Inside AI eyes</td><td>Middle elementary up</td></tr>
+        <tr><td>Color robot</td><td>Color robot</td><td>Lower elementary up</td></tr>
+        <tr><td>AI that writes on</td><td>Next letter</td><td>Middle elementary up</td></tr>
+        <tr><td>Fair AI?</td><td>Fair AI?</td><td>Middle elementary up</td></tr>
+        <tr class="grp"><td colspan="3"><b>Self-learning</b></td></tr>
+        <tr><td>Cleaning robot</td><td>Cleaning robot</td><td>Lower elementary up</td></tr>
+        <tr><td>Evolving creature</td><td>Evolving creature</td><td>Middle elementary up</td></tr>
+        <tr class="grp"><td colspan="3"><b>Make</b></td></tr>
+        <tr><td>Play with rules</td><td>Flow play</td><td>Lower elementary up</td></tr>
+        <tr><td>Talking AI blocks</td><td>Blocks</td><td>Middle elementary up</td></tr>
+        <tr><td>First steps in Python</td><td>Python</td><td>Upper elementary up</td></tr>
       </table>
       <ul>
-        <li>On your own, follow the same order (Try → Teach → Make).</li>
-        <li>Younger children: Try → My AI → Flow play is plenty.</li>
-        <li>Older children: Blocks → Python, then Inside AI eyes · Write on · Evolving creature.</li>
+        <li>Levels are suggestions. For younger children, Meet AI → Rock-paper-scissors AI → Play with rules is plenty.</li>
+        <li>Saved AIs can be picked by name again in the Make lessons (rules · blocks · Python).</li>
       </ul>
     </section>
 

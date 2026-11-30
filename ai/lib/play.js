@@ -967,13 +967,13 @@ onVoicesChanged(renderVoice);
 
 const bgfx = createBgFx($('camVid'), $('bgCv'));
 
-// ═══ 체험하기에서 들어올 때 — 주소의 ?a= 로 그 기능만 바로 켠다 ═══
+// ═══ 수업 카드에서 들어올 때 — 주소의 ?a= 로 그 기능만 바로 켠다 ═══
 // look: 손 · 얼굴 그냥 보기 · sound: 소리 그냥 보기 · bg: 배경 놀이 · flow: 만들기(규칙 · 순서 놀이) — 그대로
 async function applyPreset() {
   const q = new URLSearchParams(location.search);
   const a = q.get('a');
-  setRuleView(a === 'flow' || (!a && q.get('m') !== 'try') ? 'flow' : 'chip');
-  if (q.get('m') === 'try') document.body.classList.add('try-mode');   // 체험에서는 놀이(규칙 · 순서) 칸을 접는다
+  setRuleView(a === 'flow' || !a ? 'flow' : 'chip');
+  if (['look', 'sound', 'bg'].includes(a)) document.body.classList.add('try-mode');   // 보기만 하는 활동은 놀이(규칙 · 순서) 칸을 접는다
   if (a === 'look') {
     for (const s of SRCS) await setUse(s, (s === 'hand' || s === 'face') ? WATCH : '');
     camOn();

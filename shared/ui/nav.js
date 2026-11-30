@@ -2,14 +2,15 @@
 // 상단바 · 활동 이름 — 모든 화면이 이 파일 하나로 같은 상단바를 그린다
 // ═══════════════════════════════════════════════════════════
 // 쓰는 법 (각 화면):
-//   <header data-tab="drive.html" data-menu="teach" data-act="drive"></header>
+//   <header data-tab="drive.html" data-act="drive"></header>
 //   <script src="../shared/ui/menu.js"></script>
 //   <script src="../shared/ui/nav.js"></script>      ← i18n.js · tour.js 보다 먼저
 //
 //  · data-tab   : 화면 고유 이름 (tour.js 가 어느 화면 안내를 띄울지 이걸로 고른다)
-//  · data-menu  : 상단바에서 불이 켜질 메뉴 (lesson · class · try · teach · self · make · box)
-//  · data-act   : menu.js 의 활동 id — 단계 표시줄 맨 앞에 활동 이름이 나온다
-//  · 주소의 ?m= · ?a= 가 있으면 그게 이긴다 (같은 화면을 여러 메뉴에서 쓸 때)
+//  · data-menu  : 상단바에서 불이 켜질 입구 (lesson · class · box). 활동 화면은 안 쓴다
+//  · data-act   : menu.js 의 활동 id — 단계 표시줄 맨 앞에 활동 이름, 화면 색은 활동 묶음(group)
+//  · 주소의 ?a= 가 있으면 그게 이긴다 (같은 화면을 여러 활동이 쓸 때)
+//  · 활동 이름을 누르면 마지막으로 연 수업 참여 화면으로 (localStorage 'ailab-class', lesson.js 가 적는다)
 //  · data-fs="own" : 전체화면 단추 동작을 화면이 직접 단다 (단추만 만들어 둔다)
 //
 // 상단바 오른쪽 차례: 상태 글(#engine) · 보관함 · [? 는 tour.js] · 전체화면 · [EN 은 i18n.js]
@@ -18,7 +19,7 @@
 (function () {
   const me = document.currentScript;
   const ROOT = new URL('../../', me.src).href;          // 사이트 맨 위 (index.html 이 있는 곳)
-  const MENU = window.AILAB_MENU || [];
+  const ACTS = window.AILAB_ACTS || [];
   const BOX = window.AILAB_BOX || { href: 'ai/storage.html', ko: '보관함', en: 'My box' };
   const DOORS = window.AILAB_DOORS || [];
 
@@ -34,16 +35,11 @@
   const header = document.querySelector('header');
   if (!header) return;
   const q = new URLSearchParams(location.search);
-  const menuId = q.get('m') || header.dataset.menu || '';
+  const menuId = header.dataset.menu || '';
   const actId = q.get('a') || header.dataset.act || '';
-
-  let menu = null, act = null;
-  MENU.forEach(m => {
-    if (m.id === menuId) menu = m;
-    m.acts.forEach(a => { if (a.id === actId && (!act || m.id === menuId)) { act = a; if (!menu) menu = m; } });
-  });
+  const act = ACTS.find(a => a.id === actId) || null;
   if (menuId) document.body.dataset.menu = menuId;
-  else if (menu) document.body.dataset.menu = menu.id;
+  else if (act) document.body.dataset.menu = act.group;      // 색: 활동 묶음
 
   // ── 상단바 ──
   header.textContent = '';
@@ -68,20 +64,6 @@
     el.className = 'navlink c-' + d.color + (on ? ' on' : '');
     el.href = ROOT + d.href;
     el.textContent = T(d);
-    header.appendChild(el);
-  });
-  if (DOORS.length && MENU.length) {
-    const sep = document.createElement('span');
-    sep.className = 'navsep';
-    header.appendChild(sep);
-  }
-
-  MENU.forEach(m => {
-    const on = document.body.dataset.menu === m.id;
-    const el = document.createElement(on && !act ? 'span' : 'a');
-    el.className = 'navlink c-' + m.color + (on ? ' on' : '');
-    if (el.tagName === 'A') el.href = ROOT + m.id + '/index.html';
-    el.textContent = T(m);
     header.appendChild(el);
   });
 
@@ -184,15 +166,14 @@
     header.appendChild(lb);
   }
 
-  // ── 탭 제목 — 고른 말로 (활동 · 메뉴 · 보관함 · 첫 화면) ──
+  // ── 탭 제목 — 고른 말로 (활동 · 입구 · 보관함 · 첫 화면) ──
   {
     const here = location.pathname.replace(/\/$/, '/index.html');
     const page = act && act.pages ? act.pages.find(p => here.endsWith('/' + p.href)) : null;
     if (act) document.title = T(act) + (page && act.pages.indexOf(page) > 0 ? ' · ' + T(page) : '') + ' — AI Lab';
     else if (menuId === 'box') document.title = T(BOX) + ' — AI Lab';
     else if (DOORS.some(d => d.id === menuId)) document.title = T(DOORS.find(d => d.id === menuId)) + ' — AI Lab';
-    else if (menu) document.title = T(menu) + ' — AI Lab';
-    else if (!menuId) document.title = 'AI Lab — ' + (lang === 'en' ? 'AI worksheet' : '인공지능 학습지');
+    else if (!menuId) document.title = 'AI Lab — ' + (lang === 'en' ? 'AI lessons' : '인공지능 수업');
   }
 
   // ── 활동 이름 (단계 표시줄 맨 앞) · 한 활동 안의 화면 전환 ──
@@ -207,8 +188,10 @@
       const wrap = document.createElement('span');
       wrap.className = 'actname';
       const nm = document.createElement('a');
-      nm.href = ROOT + document.body.dataset.menu + '/index.html';
-      nm.title = lang === 'en' ? 'Back to the list' : '목록으로';
+      let cls = '';
+      try { cls = localStorage.getItem('ailab-class') || ''; } catch (e) {}
+      nm.href = ROOT + 'class/index.html' + (/^\d+$/.test(cls) ? '?n=' + cls : '');
+      nm.title = lang === 'en' ? 'Back to the lesson' : '수업으로';
       nm.textContent = T(act);
       wrap.appendChild(nm);
       if (act.pages) {
@@ -229,5 +212,5 @@
     }
   }
 
-  window.AILAB = { root: ROOT, lang, menu, act, T, href: p => ROOT + p };
+  window.AILAB = { root: ROOT, lang, act, T, href: p => ROOT + p };
 })();
