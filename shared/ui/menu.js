@@ -63,5 +63,13 @@ window.AILAB_MENU = [
   },
 ];
 
+// 수업 — 상단바 맨 앞 · 첫 화면 맨 위. 선생님은 수업 목록, 학생은 수업 참여 (수업 내용은 lessons.js)
+window.AILAB_DOORS = [
+  { id: 'lesson', color: 'red',  ko: '수업',      en: 'Lessons', href: 'lesson/index.html',
+    sub: { ko: '선생님이 골라 띄워요.', en: 'Teachers pick and present.' }, note: { ko: '선생님', en: 'Teacher' } },
+  { id: 'class',  color: 'blue', ko: '수업 참여', en: 'Join',    href: 'class/index.html',
+    sub: { ko: '번호를 넣고 카드를 열어요.', en: 'Type the number, open cards.' }, note: { ko: '학생', en: 'Student' } },
+];
+
 // 보관함은 메뉴가 아니라 상단바 단추
 window.AILAB_BOX = { href: 'ai/storage.html', ko: '보관함', en: 'My box' };

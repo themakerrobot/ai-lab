@@ -7,7 +7,7 @@
 //   <script src="../shared/ui/nav.js"></script>      ← i18n.js · tour.js 보다 먼저
 //
 //  · data-tab   : 화면 고유 이름 (tour.js 가 어느 화면 안내를 띄울지 이걸로 고른다)
-//  · data-menu  : 상단바에서 불이 켜질 메뉴 (try · teach · self · make · box)
+//  · data-menu  : 상단바에서 불이 켜질 메뉴 (lesson · class · try · teach · self · make · box)
 //  · data-act   : menu.js 의 활동 id — 단계 표시줄 맨 앞에 활동 이름이 나온다
 //  · 주소의 ?m= · ?a= 가 있으면 그게 이긴다 (같은 화면을 여러 메뉴에서 쓸 때)
 //  · data-fs="own" : 전체화면 단추 동작을 화면이 직접 단다 (단추만 만들어 둔다)
@@ -20,6 +20,7 @@
   const ROOT = new URL('../../', me.src).href;          // 사이트 맨 위 (index.html 이 있는 곳)
   const MENU = window.AILAB_MENU || [];
   const BOX = window.AILAB_BOX || { href: 'ai/storage.html', ko: '보관함', en: 'My box' };
+  const DOORS = window.AILAB_DOORS || [];
 
   let lang = 'ko';
   try {
@@ -60,6 +61,20 @@
     + '<circle class="out" cx="26" cy="16" r="4.6"/></svg><span class="brand-txt">AI Lab</span>';
   h1.appendChild(home);
   header.appendChild(h1);
+
+  DOORS.forEach(d => {
+    const on = menuId === d.id;
+    const el = document.createElement('a');
+    el.className = 'navlink c-' + d.color + (on ? ' on' : '');
+    el.href = ROOT + d.href;
+    el.textContent = T(d);
+    header.appendChild(el);
+  });
+  if (DOORS.length && MENU.length) {
+    const sep = document.createElement('span');
+    sep.className = 'navsep';
+    header.appendChild(sep);
+  }
 
   MENU.forEach(m => {
     const on = document.body.dataset.menu === m.id;
@@ -175,6 +190,7 @@
     const page = act && act.pages ? act.pages.find(p => here.endsWith('/' + p.href)) : null;
     if (act) document.title = T(act) + (page && act.pages.indexOf(page) > 0 ? ' · ' + T(page) : '') + ' — AI Lab';
     else if (menuId === 'box') document.title = T(BOX) + ' — AI Lab';
+    else if (DOORS.some(d => d.id === menuId)) document.title = T(DOORS.find(d => d.id === menuId)) + ' — AI Lab';
     else if (menu) document.title = T(menu) + ' — AI Lab';
     else if (!menuId) document.title = 'AI Lab — ' + (lang === 'en' ? 'AI worksheet' : '인공지능 학습지');
   }

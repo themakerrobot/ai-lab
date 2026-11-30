@@ -29,6 +29,17 @@
     html += '<div class="sheet-top"><h2>' + esc(T(m)) + '</h2><p>' + esc(T(m.sub)) + '</p></div>';
   }
   html += '<div class="rows">';
+  // 첫 화면 맨 위: 수업 입구 둘 (선생님 · 학생)
+  const DOORS = window.AILAB_DOORS || [];
+  if (which === 'all' && DOORS.length) {
+    html += '<div class="srow doors c-red"><div class="slab"><span class="no"></span><div><b>' + (en ? 'Lessons' : '수업') + '</b>'
+      + '<small>' + (en ? 'Slides on the teacher screen, practice on yours.' : '슬라이드는 선생님 화면에, 실습은 내 기기에.') + '</small></div></div><div class="cells">';
+    DOORS.forEach(d => {
+      html += '<a class="cell c-' + d.color + '" href="' + A.href(d.href) + '">' + ICON(d.id)
+        + '<b>' + esc(T(d)) + '</b><span class="desc">' + esc(T(d.sub)) + '</span><small>' + esc(T(d.note)) + '</small></a>';
+    });
+    html += '</div></div>';
+  }
   list.forEach(m => {
     const n = MENU.indexOf(m) + 1;
     const wide = m.acts.length <= 2 && !!m.aside;

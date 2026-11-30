@@ -12,6 +12,8 @@ body[data-menu="try"]  { --m:var(--pen-red); --m-ink:var(--pen-red); --m-soft:co
 body[data-menu="teach"]{ --m:var(--ok);      --m-ink:var(--ok);      --m-soft:var(--ok-soft) }
 body[data-menu="self"] { --m:var(--line-d);  --m-ink:var(--line-d);  --m-soft:color-mix(in srgb,var(--line-d) 9%,var(--panel)) }
 body[data-menu="make"] { --m:var(--pen-blue);--m-ink:var(--pen-blue-d);--m-soft:#E6EEF6 }
+body[data-menu="lesson"]{ --m:var(--pen-red); --m-ink:var(--pen-red); --m-soft:color-mix(in srgb,var(--pen-red) 10%,var(--panel)) }
+body[data-menu="class"] { --m:var(--pen-blue);--m-ink:var(--pen-blue-d);--m-soft:#E6EEF6 }
 body[data-menu="box"]  { --m:var(--ink2);    --m-ink:var(--ink);     --m-soft:var(--panel2) }
 body[data-menu]{ --acc:var(--m); --acc-ink:var(--m-ink); --acc-soft:var(--m-soft) }
 .c-red{--c:var(--pen-red)} .c-green{--c:var(--ok)} .c-brown{--c:var(--line-d)} .c-blue{--c:var(--pen-blue)}
@@ -26,6 +28,7 @@ header h1 .logo .out{fill:var(--pen-red)}
 .navlink{height:40px;padding:3px 13px 0;font-size:14.5px;font-weight:700;color:var(--ink3);border-bottom-width:3px}
 .navlink:hover{color:var(--ink);border-bottom-color:var(--line-soft)}
 .navlink.on{color:var(--c);border-bottom-color:var(--c)}
+.navsep{flex:none;width:1px;height:18px;background:var(--line-soft);margin:0 6px}
 .hsp{flex:1}
 #engine{font-size:12px;color:var(--ink3);font-weight:600;white-space:nowrap;margin-right:6px}
 .hbtn{width:30px;height:30px;margin-left:4px;border-color:var(--line-soft);font-weight:700}
@@ -91,6 +94,9 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .wide .cell{flex:none;width:250px}
 .aside{flex:1;display:flex;align-items:center;padding:0 22px;color:var(--ink3);font-size:13px;line-height:1.6;border-left:1px dashed var(--line-soft)}
 .aside b{color:var(--ink2)}
+.srow.doors{min-height:128px}
+.srow.doors .slab .no{display:none}
+.srow.doors .cell .desc{font-size:13px;color:var(--ink2);text-align:center;word-break:keep-all}
 .arrow{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:var(--line)}
 
 /* 그림 (icons.js) */
@@ -140,6 +146,7 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
   header h1{padding-right:6px;height:34px;display:flex;align-items:center}
   .hbtn{margin-left:3px}
   #fsBtn{display:none}
+  .navsep{display:none}
   .navlink{order:3;flex:1 0 25%;max-width:25%;height:36px;justify-content:center;padding:3px 2px 0;font-size:13px;white-space:nowrap}
   header::after{content:"";order:2;flex-basis:100%;height:0}   /* 메뉴 넷은 늘 아래 줄로 */
   #steps,.steps{padding:6px 8px;overflow-x:auto}
@@ -212,7 +219,7 @@ header{position:sticky;top:0;z-index:60}
 }
 :root[data-theme="dark"] body{background-color:var(--paper);background-image:radial-gradient(rgba(236,239,231,.06) 1px,transparent 1px)}
 :root[data-theme="dark"] header{background:var(--panel);box-shadow:0 1px 0 var(--line-soft)}
-:root[data-theme="dark"] body[data-menu="make"]{--m-soft:#223845}
+:root[data-theme="dark"] body[data-menu="make"],:root[data-theme="dark"] body[data-menu="class"]{--m-soft:#223845}
 :root[data-theme="dark"] .db.go,:root[data-theme="dark"] .db.go:hover,
 :root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .playtabs button.on{color:#14201A}
 :root[data-theme="dark"] .db.go:disabled{color:var(--ink3);background:var(--panel)}
