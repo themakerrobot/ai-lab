@@ -79,9 +79,10 @@
 .ls-how b{font-size:15px}
 .ls-how small{font-size:13px;color:var(--ink2);line-height:1.45}
 .ls-list{display:flex;flex-direction:column}
+.ls-group{font-family:var(--serif);font-size:19px;font-weight:700;padding:18px 4px 8px;border-bottom:2px solid var(--line-d)}
+.ls-group small{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:500;color:var(--ink3);margin-left:10px}
 .ls-row{display:grid;grid-template-columns:70px 96px 1fr auto;align-items:center;gap:16px;padding:14px 10px 14px 4px;
   border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:var(--r-s)}
-.ls-row:last-child{border-bottom:2px solid var(--line-d)}
 a.ls-row:hover{background:var(--panel2)}
 a.ls-row:hover .ill{transform:translateY(-2px)}
 .ls-no{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--pen-red)}

@@ -105,12 +105,19 @@
          [K('실습', 'Practice'), K('슬라이드 ②번 = 학생 화면 ②번 카드', 'Slide ② = student card ②')]]
         .map((x, k) => '<div><span class="no">' + (k + 1) + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('')
       + '</div><div class="ls-list">';
-    LESSONS.forEach(L => {
+    const GROUPS = window.AILAB_LESSON_GROUPS || [{ id: undefined }];
+    const row = L => {
       const inner = '<span class="ls-no">' + L.no + '</span>' + ICON(L.icon)
         + '<div class="ls-t"><b>' + esc(T(L)) + '</b><small>' + esc(T(L.sub)) + '</small></div>'
         + '<div class="ls-m">' + (L.soon ? '<span class="redpen">' + K('준비 중', 'Coming soon') + '</span>' : meta(L, flat(L).length)) + '</div>';
       h += L.soon ? '<div class="ls-row soon c-red">' + inner + '</div>'
         : '<a class="ls-row c-red" href="' + href('lesson/view.html?n=' + L.no) + '">' + inner + '</a>';
+    };
+    GROUPS.forEach(g => {
+      const list = LESSONS.filter(L => L.group === g.id);
+      if (!list.length) return;
+      if (g.id) h += '<h3 class="ls-group">' + esc(T(g)) + '<small>' + esc(T(g.sub)) + '</small></h3>';
+      list.forEach(row);
     });
     h += '</div>';
     root.innerHTML = '<div class="sheet-wrap"><div class="sheet">' + h + '</div></div>';
