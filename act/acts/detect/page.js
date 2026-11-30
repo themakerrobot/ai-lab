@@ -229,11 +229,13 @@ $('ghostBtn').addEventListener('click', () => {
 });
 document.addEventListener('ailab-theme', () => { if (frozen) drawBoxes(); });
 
-// ── 예시 사진 (shared/assets/detect — AI 로 만든 사진) ──
+// ── 예시 사진 (shared/assets/detect — 출처는 SOURCES.txt: AI 로 만든 사진 + Wikimedia Commons CC0) ──
 // 공구는 AI 가 모르는 물건(망치 · 드라이버) — 아는 것 중 닮은 것(칼)으로 착각하는 장면
+// 아침은 위쪽에 손만 살짝 보이는 사람 — '사람' 상자가 낮은 확신도로 뜨는 장면 · 크루아상은 '샌드위치'로 본다 · 차에서 본 길은 블랙박스 사진 (자율주행 이야기)
 const SAMPLES = [
-  ['desk', '책상', 'Desk'], ['food', '식탁', 'Table'], ['living', '거실', 'Living room'], ['dog', '강아지', 'Dog'],
-  ['bike', '길', 'Street'], ['travel', '여행', 'Travel'], ['tools', '공구', 'Tools'],
+  ['desk', '책상', 'Desk'], ['study', '공부 책상', 'Study desk'], ['food', '식탁', 'Table'], ['breakfast', '아침', 'Breakfast'],
+  ['fruit', '과일', 'Fruit'], ['living', '거실', 'Living room'], ['dog', '강아지', 'Dog'], ['cat', '고양이', 'Cat'],
+  ['bike', '자전거', 'Bicycle'], ['road', '차에서 본 길', 'From a car'], ['travel', '여행', 'Travel'], ['tools', '공구', 'Tools'],
 ];
 $('samples').innerHTML = SAMPLES.map(([f, ko, en]) => '<button type="button" data-f="' + f + '"><img src="' + ROOT + 'shared/assets/detect/' + f + '.jpg" alt=""><span>' + esc(EN ? en : ko) + '</span></button>').join('');
 $('samples').addEventListener('click', async e => {

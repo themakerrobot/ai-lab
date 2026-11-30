@@ -245,8 +245,8 @@
           steps: S(['카메라 켜기를 눌러요.', '물건을 보여 주고 찰칵! 찾기를 눌러요.', '카메라가 없으면 예시 사진을 눌러요.', '상자와 이름을 봐요.'],
                    ['Press Turn camera on.', 'Show a thing and press Snap & find.', 'No camera? Tap a sample photo.', 'Look at the boxes and names.']) },
         { n: 2, act: 'detect', href: 'act/detect.html', ko: '찾기 대결', en: 'Finding game', what: k('여러 물건을 한 번에 찾아요.', 'Find many things at once.'), needs: CAMS,
-          steps: S(['AI가 아는 물건 80가지를 열어요.', '교실에서 그런 물건을 모아 한 번에 보여 줘요.', '예시 사진 식탁 · 거실도 눌러 봐요.', '찾은 것에서 몇 개인지 세요.'],
-                   ['Open The 80 things the AI knows.', 'Gather some and show them at once.', 'Also tap the Table and Living room samples.', 'Count them under Found.']) },
+          steps: S(['AI가 아는 물건 80가지를 열어요.', '교실에서 그런 물건을 모아 한 번에 보여 줘요.', '예시 사진 과일 · 식탁도 눌러 봐요.', '찾은 것에서 몇 개인지 세요.'],
+                   ['Open The 80 things the AI knows.', 'Gather some and show them at once.', 'Also tap the Fruit and Table samples.', 'Count them under Found.']) },
         { n: 3, act: 'detect', href: 'act/detect.html', extra: true, ko: '천천히 따라 보기', en: 'Follow slowly', what: k('움직여도 따라올까요?', 'Will it follow when things move?'), needs: CAM,
           steps: S(['천천히 따라 보기를 눌러요.', '물건을 천천히 움직여요.', '상자가 따라오는지 봐요.'],
                    ['Press Follow slowly.', 'Move a thing slowly.', 'See if the box follows.']) },
@@ -275,11 +275,11 @@
       ],
       cards: [
         { n: 1, act: 'detect', href: 'act/detect.html', ko: '확신도 읽기', en: 'Read confidence', what: k('상자마다 몇 %인지 봐요.', 'See the % on each box.'), needs: CAMS,
-          steps: S(['예시 사진에서 길을 눌러요.', '자전거와 자동차의 확신도를 비교해요.', '카메라로 물건을 반쯤 가리고 찍어요.', '확신도가 어떻게 바뀌는지 봐요.'],
-                   ['Tap the Street sample photo.', 'Compare the bicycle and the cars.', 'Half-hide a thing on camera and snap.', 'See how the confidence changes.']) },
+          steps: S(['예시 사진에서 차에서 본 길을 눌러요.', '가까운 차와 먼 신호등의 확신도를 비교해요.', '카메라로 물건을 반쯤 가리고 찍어요.', '확신도가 어떻게 바뀌는지 봐요.'],
+                   ['Tap the From a car sample photo.', 'Compare a near car with far traffic lights.', 'Half-hide a thing on camera and snap.', 'See how the confidence changes.']) },
         { n: 2, act: 'detect', href: 'act/detect.html', ko: '기준 바꾸기', en: 'Move the line', what: k('기준을 내리고 올려 봐요.', 'Lower and raise the line.'), needs: k('예시 사진', 'Sample photo'),
-          steps: S(['예시 사진에서 여행을 눌러요.', '확신도 칸을 20%로 내려요.', '늘어난 상자 중 틀린 것을 찾아요.', '90%로 올리고, 기준 아래도 흐리게 보기를 눌러요.'],
-                   ['Tap the Travel sample photo.', 'Lower the line to 20%.', 'Find wrong boxes among the new ones.', 'Raise it to 90% and press Also show below the line, faintly.']) }] },
+          steps: S(['예시 사진에서 아침을 눌러요.', '손만 살짝 보이는 사람의 확신도를 봐요.', '확신도 칸을 70%로 올려 봐요.', '여행 사진은 20%로 내려 봐요.'],
+                   ['Tap the Breakfast sample photo.', 'Check the person seen only by a hand.', 'Raise the line to 70%.', 'Lower it to 20% on the Travel photo.']) }] },
 
     // ══════════ 가르치기 ══════════
     { id: 'drive1', no: 106, group: 'teach', icon: 'drive', min: 40, grade: LOW,
