@@ -28,6 +28,7 @@
 - 보관함: 가르친 AI 는 `ai/lib/project.js` Store(IndexedDB 'ai-lab'), 운전 AI · 코딩 작품은 `shared/ui/box.js`(IndexedDB 'ai-lab-box'). 보관함 화면 `ai/storage.html` 이 셋 다 보여 준다
 - 코딩의 '내 AI' 는 `code/lib/my-ai.js` 가 보관함을 바로 읽고, 인식 · 분류는 `ai/lib/` 를 그대로 쓴다 (가르칠 때와 같은 계산)
 - `tests/` 활동 모델 시험 (`node --test tests/*.test.mjs`) · `tools/check-links.mjs` 깨진 경로 검사 (lessons.js 카드 주소 포함)
+- 화면이 부르는 우리 .js · .css 에는 내용 해시 꼬리표(`?v=`)가 붙는다. 파일을 바꾸면 커밋 전에 `node tools/stamp.mjs` (CI 가 `--check`). 앱 안 브라우저가 옛 공통 파일을 섞어 쓴 일이 있었다. JS 안의 import 는 꼬리표가 없다
 
 ## 화면을 더할 때
 - 활동 화면 머리: `<header data-tab="고유이름" data-act="활동id"></header>` (입구 · 보관함 화면만 `data-menu="lesson|class|box"`)

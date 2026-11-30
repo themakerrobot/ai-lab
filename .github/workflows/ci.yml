@@ -31,6 +31,8 @@ jobs:
         run: python3 -m py_compile code/lib/turtle.py code/lib/sensor.py
       - name: 화면이 부르는 파일이 다 있는가
         run: node tools/check-links.mjs
+      - name: 우리 .js · .css 버전 꼬리표가 내용과 맞는가 (옛 캐시가 섞이지 않게)
+        run: node tools/stamp.mjs --check
       - name: 코딩 화면 서비스 워커 캐시 목록의 파일이 다 있는가
         # 하나라도 없으면 서비스 워커 설치가 실패해 input() 과 오프라인이 같이 안 된다
         working-directory: code
