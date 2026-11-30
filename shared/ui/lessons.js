@@ -30,6 +30,7 @@
   const LOW = k('초등 저학년부터', 'Lower elementary up');
   const MID = k('초등 중학년부터', 'Middle elementary up');
   const HIGH = k('초등 고학년부터', 'Upper elementary up');
+  const CAMS = k('카메라 또는 예시 사진', 'Camera or sample photo');
   const CAM = k('카메라', 'Camera'), MIC = k('마이크', 'Mic'), SPK = k('스피커', 'Speaker'), NONE = k('없음', 'Nothing'), KEYS = k('방향키 · 화면 단추', 'Arrow keys · on-screen buttons');
 
   // 자주 쓰는 실습 카드
@@ -234,21 +235,24 @@
             { h: k('찾기', 'Finding'), tag: k('물체 탐지', 'Object detection'), lines: [k('물건마다 상자 하나', 'One box per thing'), k('여러 개를 한 번에 찾아요.', 'Many at once.')] }),
           card(3)],
           k('찾기는 여러 물건을 한 번에 봐요.', 'Finding sees many things at once.')),
-        ph(k('정리', 'Wrap-up'), 5, [
-          ask(k('AI가 모르는 물건을 보여 주면?', 'What if we show something it never learned?'), k('80가지 밖의 물건이에요.', 'Something outside the 80.')),
+        ph(k('정리', 'Wrap-up'), 5, [card(4),
+          ask(k('AI가 모르는 물건을 보여 주면?', 'What if we show something it never learned?'), k('아는 것 중 닮은 것으로 말해요.', 'It names the closest thing it knows.')),
           key(k('AI는 배운 80가지만 찾아요.', 'The AI finds only the 80 it learned.'))],
           k('배운 것만 찾아요.', 'It finds only what it learned.')),
       ],
       cards: [
-        { n: 1, act: 'detect', href: 'act/detect.html', ko: '물건 찾기', en: 'Find things', what: k('AI가 물건에 상자를 그려요.', 'The AI boxes the things it sees.'), needs: CAM,
-          steps: S(['카메라 켜기를 눌러요.', '물건을 카메라에 보여 줘요.', '찰칵! 찾기를 눌러요.', '상자와 이름을 봐요.'],
-                   ['Press Turn camera on.', 'Show a thing to the camera.', 'Press Snap & find.', 'Look at the boxes and names.']) },
-        { n: 2, act: 'detect', href: 'act/detect.html', ko: '찾기 대결', en: 'Finding game', what: k('여러 물건을 한 번에 찾아요.', 'Find many things at once.'), needs: CAM,
-          steps: S(['AI가 아는 물건 80가지를 열어요.', '교실에서 그런 물건을 모아요.', '여러 개를 한 번에 보여 줘요.', '찾은 것에서 몇 개인지 세요.'],
-                   ['Open The 80 things the AI knows.', 'Gather some of them in the room.', 'Show several at once.', 'Count them under Found.']) },
+        { n: 1, act: 'detect', href: 'act/detect.html', ko: '물건 찾기', en: 'Find things', what: k('AI가 물건에 상자를 그려요.', 'The AI boxes the things it sees.'), needs: CAMS,
+          steps: S(['카메라 켜기를 눌러요.', '물건을 보여 주고 찰칵! 찾기를 눌러요.', '카메라가 없으면 예시 사진을 눌러요.', '상자와 이름을 봐요.'],
+                   ['Press Turn camera on.', 'Show a thing and press Snap & find.', 'No camera? Tap a sample photo.', 'Look at the boxes and names.']) },
+        { n: 2, act: 'detect', href: 'act/detect.html', ko: '찾기 대결', en: 'Finding game', what: k('여러 물건을 한 번에 찾아요.', 'Find many things at once.'), needs: CAMS,
+          steps: S(['AI가 아는 물건 80가지를 열어요.', '교실에서 그런 물건을 모아 한 번에 보여 줘요.', '예시 사진 식탁 · 거실도 눌러 봐요.', '찾은 것에서 몇 개인지 세요.'],
+                   ['Open The 80 things the AI knows.', 'Gather some and show them at once.', 'Also tap the Table and Living room samples.', 'Count them under Found.']) },
         { n: 3, act: 'detect', href: 'act/detect.html', extra: true, ko: '천천히 따라 보기', en: 'Follow slowly', what: k('움직여도 따라올까요?', 'Will it follow when things move?'), needs: CAM,
           steps: S(['천천히 따라 보기를 눌러요.', '물건을 천천히 움직여요.', '상자가 따라오는지 봐요.'],
-                   ['Press Follow slowly.', 'Move a thing slowly.', 'See if the box follows.']) }] },
+                   ['Press Follow slowly.', 'Move a thing slowly.', 'See if the box follows.']) },
+        { n: 4, act: 'detect', href: 'act/detect.html', ko: '모르는 물건', en: 'Unknown things', what: k('배우지 않은 물건은 뭐라고 할까요?', 'What does it say about things it never learned?'), needs: k('예시 사진', 'Sample photo'),
+          steps: S(['예시 사진에서 공구를 눌러요.', '망치와 드라이버를 뭐라고 하는지 봐요.', '왜 그렇게 봤을지 이야기해요.'],
+                   ['Tap the Tools sample photo.', 'See what it calls the hammer and screwdriver.', 'Talk about why it thought so.']) }] },
 
     { id: 'sure', no: 119, group: 'meet', icon: 'sure', min: 40, grade: MID,
       ko: '얼마나 확실해?', en: 'How sure is it?', sub: k('AI의 답에는 확신도가 있어요.', 'AI answers come with confidence.'),
@@ -270,12 +274,12 @@
           k('쓰임에 맞게 기준을 정해요.', 'Set the line for the job.')),
       ],
       cards: [
-        { n: 1, act: 'detect', href: 'act/detect.html', ko: '확신도 읽기', en: 'Read confidence', what: k('상자마다 몇 %인지 봐요.', 'See the % on each box.'), needs: CAM,
-          steps: S(['카메라 켜기를 눌러요.', '물건을 보여 주고 찰칵! 찾기를 눌러요.', '상자마다 확신도를 읽어요.', '물건을 반쯤 가리고 다시 찍어요.'],
-                   ['Press Turn camera on.', 'Show a thing and press Snap & find.', 'Read the confidence on each box.', 'Half-hide it and snap again.']) },
-        { n: 2, act: 'detect', href: 'act/detect.html', ko: '기준 바꾸기', en: 'Move the line', what: k('기준을 내리고 올려 봐요.', 'Lower and raise the line.'), needs: CAM,
-          steps: S(['확신도 칸을 20%로 내려요.', '늘어난 상자 중 틀린 것을 찾아요.', '90%로 올려요.', '기준 아래도 흐리게 보기를 눌러요.'],
-                   ['Lower the line to 20%.', 'Find wrong boxes among the new ones.', 'Raise it to 90%.', 'Press Also show below the line, faintly.']) }] },
+        { n: 1, act: 'detect', href: 'act/detect.html', ko: '확신도 읽기', en: 'Read confidence', what: k('상자마다 몇 %인지 봐요.', 'See the % on each box.'), needs: CAMS,
+          steps: S(['예시 사진에서 길을 눌러요.', '자전거와 자동차의 확신도를 비교해요.', '카메라로 물건을 반쯤 가리고 찍어요.', '확신도가 어떻게 바뀌는지 봐요.'],
+                   ['Tap the Street sample photo.', 'Compare the bicycle and the cars.', 'Half-hide a thing on camera and snap.', 'See how the confidence changes.']) },
+        { n: 2, act: 'detect', href: 'act/detect.html', ko: '기준 바꾸기', en: 'Move the line', what: k('기준을 내리고 올려 봐요.', 'Lower and raise the line.'), needs: k('예시 사진', 'Sample photo'),
+          steps: S(['예시 사진에서 여행을 눌러요.', '확신도 칸을 20%로 내려요.', '늘어난 상자 중 틀린 것을 찾아요.', '90%로 올리고, 기준 아래도 흐리게 보기를 눌러요.'],
+                   ['Tap the Travel sample photo.', 'Lower the line to 20%.', 'Find wrong boxes among the new ones.', 'Raise it to 90% and press Also show below the line, faintly.']) }] },
 
     // ══════════ 가르치기 ══════════
     { id: 'drive1', no: 106, group: 'teach', icon: 'drive', min: 40, grade: LOW,

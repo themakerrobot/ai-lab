@@ -22,7 +22,7 @@
 - `index.html` 첫 화면 · `lesson/` 선생님 수업 (`lesson/lesson.css` 는 첫 화면 · class/ 도 쓴다) · `class/` 학생 수업 참여
 - `ai/` 내 AI 만들기 · 시험 · 놀이 · 보관함 — 코드는 `ai/lib/`
 - `act/` 활동 (운전 · AI 눈 · 색 로봇 · 글 · 공정 · 청소 · 진화 · AI 목소리 · 물건 찾기) — 코드는 `act/acts/<활동>/`
-- 물건 찾기: easydetect ed-n(`shared/models/easydetect/`, Apache-2.0, huggingface leeyunjai/easydetect)을 onnxruntime-web(`shared/vendor/ort/`, wasm 단일 스레드)으로 돌린다. 640×640 입력, 한 장 0.4초 안팎(개발 PC)
+- 물건 찾기: easydetect ed-n(`shared/models/easydetect/`, Apache-2.0, huggingface leeyunjai/easydetect)을 onnxruntime-web(`shared/vendor/ort/`, wasm 단일 스레드)으로 돌린다. 640×640 입력, 한 장 0.4초 안팎(개발 PC). 예시 사진 7장은 `shared/assets/detect/` (AI 로 만든 사진, 사용자 제공) — 공구는 일부러 AI 가 모르는 물건
 - `code/` 블록 · 파이썬 (서비스 워커 `code/sw.js`)
 - `shared/` 공통: `css/themaker-ui.css`(킷 복사본) · `ui/`(상단바 nav.js · menu.js · lessons.js · lesson.js · icons.js · lab.css) · 글꼴 · 그림 · MediaPipe · QR(`vendor/`) · 모델(`models/`)
 - 보관함: 가르친 AI 는 `ai/lib/project.js` Store(IndexedDB 'ai-lab'), 운전 AI · 코딩 작품은 `shared/ui/box.js`(IndexedDB 'ai-lab-box'). 보관함 화면 `ai/storage.html` 이 셋 다 보여 준다

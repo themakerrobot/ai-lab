@@ -208,6 +208,7 @@ $('fileIn').addEventListener('change', async e => {
     const bmp = await createImageBitmap(f);
     if (stream) camOff();
     following = false;
+    $('samples').querySelectorAll('button').forEach(x => x.classList.remove('on'));
     freezeFrom(bmp, bmp.width, bmp.height);
   } catch (err) { toast(T('사진을 읽지 못했어요')); }
 });
@@ -227,6 +228,25 @@ $('ghostBtn').addEventListener('click', () => {
   renderLists();
 });
 document.addEventListener('ailab-theme', () => { if (frozen) drawBoxes(); });
+
+// ── 예시 사진 (shared/assets/detect — AI 로 만든 사진) ──
+// 공구는 AI 가 모르는 물건(망치 · 드라이버) — 아는 것 중 닮은 것(칼)으로 착각하는 장면
+const SAMPLES = [
+  ['desk', '책상', 'Desk'], ['food', '식탁', 'Table'], ['living', '거실', 'Living room'], ['dog', '강아지', 'Dog'],
+  ['bike', '길', 'Street'], ['travel', '여행', 'Travel'], ['tools', '공구', 'Tools'],
+];
+$('samples').innerHTML = SAMPLES.map(([f, ko, en]) => '<button type="button" data-f="' + f + '"><img src="' + ROOT + 'shared/assets/detect/' + f + '.jpg" alt=""><span>' + esc(EN ? en : ko) + '</span></button>').join('');
+$('samples').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-f]');
+  if (!b) return;
+  const img = new Image();
+  img.src = ROOT + 'shared/assets/detect/' + b.dataset.f + '.jpg';
+  try { await img.decode(); } catch (err) { toast(T('사진을 읽지 못했어요')); return; }
+  if (stream) camOff();
+  following = false;
+  $('samples').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  freezeFrom(img, img.naturalWidth, img.naturalHeight);
+});
 
 // ── AI 가 아는 물건 ──
 $('knowList').textContent = (EN ? NAMES_EN : NAMES_KO).join(' · ');

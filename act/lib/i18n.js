@@ -358,6 +358,8 @@ const GL_I18N = {
   '흔들기를 켜고 다시 배우면\n속이기 시험이 어떻게 바뀔까요?': 'Turn on shaking and teach again.\nHow does the trick test change?',
 
   // ── 물건 찾기 ──
+  '예시 사진': 'Sample photos',
+  '교실 물건을 카메라에 보여 줘요. 카메라가 없으면 예시 사진을 눌러요.': 'Show classroom things to the camera. No camera? Tap a sample photo.',
   '찾기': 'Find',
   '확신도': 'Confidence',
   '무엇을 보여 줄까요?': 'What will you show?',

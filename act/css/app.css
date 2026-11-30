@@ -373,3 +373,8 @@ details.more summary i{margin-right:4px}
 .dt-det.low{opacity:.55}
 .dt-det.low i b{background:var(--ink3)}
 .dt-det .num{text-align:right;font-variant-numeric:tabular-nums}
+.dt-samples{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dt-samples button{display:flex;flex-direction:column;gap:3px;padding:3px;border:1.5px solid var(--line-soft);border-radius:8px;background:var(--panel);cursor:pointer;color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700}
+.dt-samples button:hover{border-color:var(--acc)}
+.dt-samples button.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.dt-samples img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}
