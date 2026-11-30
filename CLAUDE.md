@@ -4,10 +4,11 @@
 
 ## 수업 (사이트 구조)
 - 입구 둘: 수업(선생님, `lesson/`) · 수업 참여(학생, `class/`). 상단바 · 첫 화면(`index.html`) 모두 이 둘만 (`menu.js` 의 `AILAB_DOORS`). 메뉴 넷(체험 · 가르치기 · 스스로 · 만들기)은 지웠다
-- 수업 17개, 내용은 `shared/ui/lessons.js` 한 곳: 수업 흐름(단계 · 분 · 슬라이드 · 핵심) + 학생 실습 카드. 묶음 넷 `AILAB_LESSON_GROUPS`: AI 만나기 · 가르치기 · 스스로 배우기 · 만들기. 모두 1차시 40분, 긴 활동(운전 · AI 눈)은 ①② 두 수업
+- 수업 19개, 내용은 `shared/ui/lessons.js` 한 곳: 수업 흐름(단계 · 분 · 슬라이드 · 핵심) + 학생 실습 카드. 묶음 넷 `AILAB_LESSON_GROUPS`: AI 만나기 · 가르치기 · 스스로 배우기 · 만들기. 모두 1차시 40분, 긴 활동(운전 · AI 눈)은 ①② 두 수업
 - 화면은 `shared/ui/lesson.js` 하나가 그린다: 첫 화면 `index.html` · 수업 목록 `lesson/index.html` · 수업 한 장 `lesson/view.html?n=` (지도안 인쇄) · 발표 `lesson/show.html?n=&s=` (상단바 없음, 슬라이드 인쇄 `&print=1`) · 학생 `class/index.html` (고르기) · `class/index.html?n=` (카드)
 - 수업 번호(no)는 주소(?n=)에만 쓰고 화면에는 안 보인다. 학생은 참여 슬라이드의 QR(기기 카메라 앱으로 찍기)이나 수업 참여에서 그림을 눌러 들어온다. QR 은 `shared/vendor/qrcode/` 로 기기 안에서 그린다 (흰 바탕 · 검은 칸 고정)
 - 슬라이드 ②번 = 학생 화면 ②번 카드. 카드는 활동 화면을 새 탭으로 연다. 슬라이드는 1280×720 으로 그리고 줄여 쓴다
+- 수업 목록 · 학생 고르기는 수업 카드(괘선 그림판 + 제목), 수업 한 장 · 학생 카드 화면 머리는 같은 그림판을 크게. 묶음 색은 활동 색과 같다
 - 학생 카드 단계는 실제 화면 단추 이름 그대로 (한 · 영 모두). 활동 화면 문구를 바꾸면 lessons.js 도 고친다
 - 실시간 수업방(반 묶기)은 서버가 있어야 해서 하지 않는다
 
@@ -20,7 +21,8 @@
 ## 폴더
 - `index.html` 첫 화면 · `lesson/` 선생님 수업 (`lesson/lesson.css` 는 첫 화면 · class/ 도 쓴다) · `class/` 학생 수업 참여
 - `ai/` 내 AI 만들기 · 시험 · 놀이 · 보관함 — 코드는 `ai/lib/`
-- `act/` 활동 (운전 · AI 눈 · 색 로봇 · 글 · 공정 · 청소 · 진화 · AI 목소리) — 코드는 `act/acts/<활동>/`
+- `act/` 활동 (운전 · AI 눈 · 색 로봇 · 글 · 공정 · 청소 · 진화 · AI 목소리 · 물건 찾기) — 코드는 `act/acts/<활동>/`
+- 물건 찾기: easydetect ed-n(`shared/models/easydetect/`, Apache-2.0, huggingface leeyunjai/easydetect)을 onnxruntime-web(`shared/vendor/ort/`, wasm 단일 스레드)으로 돌린다. 640×640 입력, 한 장 0.4초 안팎(개발 PC)
 - `code/` 블록 · 파이썬 (서비스 워커 `code/sw.js`)
 - `shared/` 공통: `css/themaker-ui.css`(킷 복사본) · `ui/`(상단바 nav.js · menu.js · lessons.js · lesson.js · icons.js · lab.css) · 글꼴 · 그림 · MediaPipe · QR(`vendor/`) · 모델(`models/`)
 - 보관함: 가르친 AI 는 `ai/lib/project.js` Store(IndexedDB 'ai-lab'), 운전 AI · 코딩 작품은 `shared/ui/box.js`(IndexedDB 'ai-lab-box'). 보관함 화면 `ai/storage.html` 이 셋 다 보여 준다

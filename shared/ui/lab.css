@@ -85,6 +85,7 @@ body.sheet-page{overflow:visible;height:auto;min-height:100vh;padding-bottom:0}
 .ill .paper{fill:var(--panel)}
 .ill .soft-fill{fill:color-mix(in srgb,var(--c) 12%,var(--panel))}
 .ill .pen-blue{fill:var(--pen-blue)} .ill .pen-red{fill:var(--pen-red)}
+.ill .pen-red-line{fill:none;stroke:var(--pen-red);stroke-width:3;stroke-linecap:round;opacity:.55}
 .ill .ok-line{fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ill text{font-family:var(--serif);font-weight:700;font-size:22px}
 .ill .t-ink{fill:var(--ink2)} .ill .t-acc{fill:var(--c)}

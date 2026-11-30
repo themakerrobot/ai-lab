@@ -77,28 +77,11 @@
 .ls-how .no{grid-row:span 2;font-family:var(--serif);font-size:30px;line-height:1;font-weight:700;color:var(--pen-red)}
 .ls-how b{font-size:15px}
 .ls-how small{font-size:13px;color:var(--ink2);line-height:1.45}
-.ls-list{display:flex;flex-direction:column}
 .ls-group{font-family:var(--serif);font-size:19px;font-weight:700;padding:18px 4px 8px;border-bottom:2px solid var(--line-d)}
 .ls-group small{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:500;color:var(--ink3);margin-left:10px}
-.ls-row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:16px;padding:14px 10px 14px 4px;
-  border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:var(--r-s)}
-a.ls-row:hover{background:var(--panel2)}
-a.ls-row:hover .ill{transform:translateY(-2px)}
-.ls-row .ill{width:86px;height:61px}
-.ls-t b{display:block;font-family:var(--serif);font-size:21px}
-.ls-t small{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
-.ls-m{font-size:13.5px;color:var(--ink3);text-align:right}
-.ls-row.soon{opacity:.55}
-
 /* ── 수업 한 장 ── */
 .lv-back{align-self:flex-start;font-size:13.5px;color:var(--ink3);text-decoration:none;margin-bottom:10px}
 .lv-back:hover{color:var(--ink)}
-.lv-top{display:flex;align-items:center;gap:22px;padding-bottom:14px;border-bottom:2px solid var(--line-d)}
-.lv-top .ill{width:150px;height:107px;--c:var(--pen-red)}
-.lv-top h2{font-family:var(--serif);font-size:30px;font-weight:700}
-.lv-top p{font-size:15px;color:var(--ink2);margin-top:6px}
-.lv-meta{font-size:13.5px;color:var(--ink3);margin-top:12px}
-.lv-meta b{color:var(--pen-red)}
 .lv-act{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 6px}
 .lv-act .db{height:40px;padding:0 16px;font-size:14px;text-decoration:none}
 .lv-act .db.go{padding:0 22px;font-size:15px}
@@ -143,12 +126,6 @@ body.show-page{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction
 :fullscreen .sh-fit .sl{border:0;box-shadow:none}
 
 /* ── 학생 수업 참여 ── */
-.cj-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:12px 0 6px}
-.cj-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border:1.5px solid var(--line-soft);border-radius:10px;
-  color:var(--ink);text-decoration:none;background:var(--panel);text-align:center}
-.cj-item:hover{border-color:var(--pen-blue);background:var(--panel2)}
-.cj-item .ill{width:96px;height:68px}
-.cj-item b{font-family:var(--serif);font-size:18px;word-break:keep-all}
 .cl-other{margin-left:auto;font-size:13.5px;color:var(--ink3);padding-bottom:4px}
 .cl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;padding-top:16px}
 .cl-card{display:flex;flex-direction:column;border:1.5px solid var(--line-soft);border-radius:10px;padding:16px 18px;background:var(--panel);--c:var(--pen-blue)}
@@ -168,11 +145,7 @@ body.show-page{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction
 @media (max-width:700px){
   .ls-how{grid-template-columns:1fr}
   .ls-how > div + div{border-left:0;padding-left:4px;border-top:1px dashed var(--line-soft)}
-  .ls-row{grid-template-columns:64px 1fr;gap:4px 10px}
-  .ls-row .ill{width:60px;height:43px}
-  .ls-m{grid-column:2;text-align:left}
-  .lv-top .ill{display:none}
-  .lv-flow{flex-wrap:wrap}
+        .lv-flow{flex-wrap:wrap}
   .lv-flow a{flex:1 0 30% !important}
   .thumb{width:160px;height:90px}
   .thumb .sl{transform:scale(.125)}
@@ -221,4 +194,54 @@ body.show-page{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction
   .hm-door{padding:18px 6px;gap:14px}
   .hm-door .ill{width:90px;height:64px}
   .hm-door b{font-size:24px}
+}
+
+/* ── 수업 카드 — 괘선 그림판(묶음 색 --c) + 제목 ──
+   그림판: 옅은 묶음 색 종이 · 가로 괘선 · 왼쪽 빨간 여백선 · 큰 펜 선 그림 · 오른쪽 위 묶음 안 차례 */
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:14px 0 8px}
+.lc{display:flex;flex-direction:column;border:1.5px solid var(--line-soft);border-radius:10px;overflow:hidden;background:var(--panel);
+  color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.lc:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 0 -3px color-mix(in srgb,var(--c) 30%,transparent)}
+.lc-art{position:relative;height:150px;display:flex;align-items:center;justify-content:center;border-bottom:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line-soft));
+  background-color:color-mix(in srgb,var(--c) 7%,var(--panel));
+  background-image:repeating-linear-gradient(to bottom,transparent 0 25px,color-mix(in srgb,var(--c) 16%,transparent) 25px 26px)}
+.lc-art::before{content:"";position:absolute;left:26px;top:0;bottom:0;border-left:1.5px solid color-mix(in srgb,var(--pen-red) 55%,transparent)}
+.lc-art .ill{position:relative;width:150px;height:107px}
+.lc-art .ill .ln{stroke-width:1.7}
+.lc-ord{position:absolute;right:14px;top:8px;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;color:color-mix(in srgb,var(--c) 70%,var(--panel))}
+.lc-body{display:flex;flex-direction:column;gap:5px;padding:13px 16px 15px;flex:1}
+.lc-grp{font-size:12px;font-weight:700;color:var(--c)}
+.lc-body b{font-family:var(--serif);font-size:20px;line-height:1.3;word-break:keep-all}
+.lc-body small{font-size:13.5px;color:var(--ink2);word-break:keep-all}
+.lc-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:9px;border-top:1px dashed var(--line-soft);font-size:12.5px;color:var(--ink3)}
+.lc-meta i,.lv-meta i{margin-right:4px;color:var(--c)}
+.lc-grid.student .lc-art{height:130px}
+.lc-grid.student .lc-body b{font-size:21px}
+.ls-group{display:flex;align-items:baseline;gap:10px}
+.ls-group::before{content:"";align-self:center;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ls-group small{margin-left:0}
+
+/* 수업 한 장 · 학생 카드 화면 머리 — 같은 그림판을 크게 */
+.lv-hero{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:stretch;padding-bottom:16px;border-bottom:2px solid var(--line-d)}
+.lv-hero .lc-art{height:auto;min-height:210px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line-soft));border-radius:10px}
+.lv-hero .lc-art .ill{width:200px;height:142px}
+.lv-ht{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.lv-ht h2{font-family:var(--serif);font-size:32px;font-weight:700;line-height:1.25;word-break:keep-all}
+.lv-ht p{font-size:15.5px;color:var(--ink2)}
+.lv-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--ink3);margin-top:4px}
+.lv-hero .lv-act{padding:12px 0 0}
+.lv-hero.small{grid-template-columns:200px 1fr auto;padding-bottom:12px}
+.lv-hero.small .lc-art{min-height:130px}
+.lv-hero.small .lc-art .ill{width:130px;height:92px}
+.lv-hero.small h2{font-size:28px}
+.lv-hero.small .cl-other{align-self:end}
+@media (max-width:700px){
+  .lv-hero,.lv-hero.small{grid-template-columns:1fr}
+  .lv-hero .lc-art{min-height:150px}
+  .lv-ht h2{font-size:26px}
+  .lc-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .lc-art{height:110px}
+  .lc-art .ill{width:110px;height:78px}
+  .lc-body b{font-size:17px}
+  .lc-meta{display:none}
 }

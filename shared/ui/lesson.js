@@ -42,6 +42,26 @@
   const meta = (L, n) => [T(L.grade), minTxt(L.min), n != null ? K('슬라이드 ' + n + '장', n + ' slides') : '']
     .filter(Boolean).map(esc).join(' · ');
 
+  // 묶음 색 (활동 색과 같다) · 묶음 안 차례
+  const GROUPS_ALL = window.AILAB_LESSON_GROUPS || [];
+  const GCOLOR = { meet: 'red', teach: 'green', self: 'brown', make: 'blue' };
+  const groupOf = L => GROUPS_ALL.find(g => g.id === L.group) || null;
+  const colorOf = L => GCOLOR[L.group] || 'red';
+  const orderIn = L => LESSONS.filter(x => x.group === L.group).indexOf(L) + 1;
+
+  // 수업 카드 — 위는 괘선 그림판(묶음 색), 아래는 제목 · 한 줄 · (선생님 쪽) 학년 · 시간 · 슬라이드
+  const lessonCard = (L, link, student) => {
+    const g = groupOf(L);
+    return '<a class="lc c-' + colorOf(L) + '" href="' + link + '">'
+      + '<div class="lc-art">' + ICON(L.icon) + '<span class="lc-ord">' + orderIn(L) + '</span></div>'
+      + '<div class="lc-body">' + (g ? '<span class="lc-grp">' + esc(T(g)) + '</span>' : '')
+      + '<b>' + esc(T(L)) + '</b><small>' + esc(T(L.sub)) + '</small>'
+      + (student ? '' : '<div class="lc-meta"><span><i class="fa-solid fa-user-graduate"></i>' + esc(T(L.grade)) + '</span>'
+        + '<span><i class="fa-solid fa-clock"></i>' + minTxt(L.min) + '</span>'
+        + '<span><i class="fa-solid fa-images"></i>' + K(flat(L).length + '장', flat(L).length + ' slides') + '</span></div>')
+      + '</div></a>';
+  };
+
   // 학생이 들어오는 주소 (슬라이드에 보여 줄 짧은 글)
   const classUrl = L => href('class/index.html?n=' + L.no);
   // QR — shared/vendor/qrcode (기기 안에서 그린다). 찍히도록 늘 흰 바탕 · 검은 칸 (어둡게에서도 뒤집지 않는다)
@@ -130,22 +150,13 @@
          [K('참여', 'Join'), K('학생은 QR을 찍거나 수업 참여에서 골라요.', 'Students scan the QR or pick it in Join.')],
          [K('실습', 'Practice'), K('슬라이드 ②번 = 학생 화면 ②번 카드', 'Slide ② = student card ②')]]
         .map((x, k) => '<div><span class="no">' + (k + 1) + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('')
-      + '</div><div class="ls-list">';
-    const GROUPS = window.AILAB_LESSON_GROUPS || [{ id: undefined }];
-    const row = L => {
-      const inner = ICON(L.icon)
-        + '<div class="ls-t"><b>' + esc(T(L)) + '</b><small>' + esc(T(L.sub)) + '</small></div>'
-        + '<div class="ls-m">' + (L.soon ? '<span class="redpen">' + K('준비 중', 'Coming soon') + '</span>' : meta(L, flat(L).length)) + '</div>';
-      h += L.soon ? '<div class="ls-row soon c-red">' + inner + '</div>'
-        : '<a class="ls-row c-red" href="' + href('lesson/view.html?n=' + L.no) + '">' + inner + '</a>';
-    };
-    GROUPS.forEach(g => {
-      const list = LESSONS.filter(L => L.group === g.id);
+      + '</div>';
+    (GROUPS_ALL.length ? GROUPS_ALL : [{ id: undefined }]).forEach(g => {
+      const list = ready().filter(L => L.group === g.id);
       if (!list.length) return;
-      if (g.id) h += '<h3 class="ls-group">' + esc(T(g)) + '<small>' + esc(T(g.sub)) + '</small></h3>';
-      list.forEach(row);
+      if (g.id) h += '<h3 class="ls-group c-' + (GCOLOR[g.id] || 'red') + '">' + esc(T(g)) + '<small>' + esc(T(g.sub)) + '</small></h3>';
+      h += '<div class="lc-grid">' + list.map(L => lessonCard(L, href('lesson/view.html?n=' + L.no))).join('') + '</div>';
     });
-    h += '</div>';
     root.innerHTML = '<div class="sheet-wrap"><div class="sheet">' + h + '</div></div>';
     return;
   }
@@ -155,21 +166,22 @@
     const L = q.get('n') ? find(q.get('n')) : null;
     if (!L || L.soon) {                                 // 수업 고르기 (QR 로 오면 바로 아래 카드 화면)
       setTitle(K('수업 참여', 'Join'));
-      const GROUPS = window.AILAB_LESSON_GROUPS || [{ id: undefined }];
       let h = '<div class="sheet-top"><h2>' + K('수업을 골라요', 'Pick your lesson') + '</h2><p>' + K('선생님이 말한 수업을 눌러요.', 'Tap the lesson your teacher says.') + '</p></div>';
-      GROUPS.forEach(g => {
+      (GROUPS_ALL.length ? GROUPS_ALL : [{ id: undefined }]).forEach(g => {
         const list = ready().filter(x => x.group === g.id);
         if (!list.length) return;
-        if (g.id) h += '<h3 class="ls-group">' + esc(T(g)) + '</h3>';
-        h += '<div class="cj-pick">' + list.map(x => '<a class="cj-item c-blue" href="' + href('class/index.html?n=' + x.no) + '">' + ICON(x.icon) + '<b>' + esc(T(x)) + '</b></a>').join('') + '</div>';
+        if (g.id) h += '<h3 class="ls-group c-' + (GCOLOR[g.id] || 'red') + '">' + esc(T(g)) + '</h3>';
+        h += '<div class="lc-grid student">' + list.map(x => lessonCard(x, href('class/index.html?n=' + x.no), true)).join('') + '</div>';
       });
       root.innerHTML = '<div class="sheet-wrap"><div class="sheet">' + h + '</div></div>';
       return;
     }
     setTitle(T(L));
     try { localStorage.setItem('ailab-class', String(L.no)); } catch (e) {}   // 활동 화면의 '수업으로' 가 여기로 돌아온다
-    let h = '<div class="sheet-top"><h2>' + esc(T(L)) + '</h2>'
-      + '<p>' + K('선생님이 말하는 번호 카드를 열어요. 새 탭으로 열려요.', 'Open the card number your teacher says. It opens in a new tab.') + '</p>'
+    const g = groupOf(L);
+    let h = '<div class="lv-hero c-' + colorOf(L) + ' small"><div class="lc-art">' + ICON(L.icon) + '</div><div class="lv-ht">'
+      + (g ? '<span class="lc-grp">' + esc(T(g)) + '</span>' : '') + '<h2>' + esc(T(L)) + '</h2>'
+      + '<p>' + K('선생님이 말하는 번호 카드를 열어요. 새 탭으로 열려요.', 'Open the card number your teacher says. It opens in a new tab.') + '</p></div>'
       + '<a class="cl-other" href="' + href('class/index.html') + '">' + K('다른 수업', 'Other lesson') + '</a></div><div class="cl-cards">';
     L.cards.forEach(c => {
       h += '<section class="cl-card' + (c.extra ? ' extra' : '') + '">'
@@ -198,13 +210,16 @@
   if (page === 'view') {
     setTitle(T(L));
     let h = '<a class="lv-back" href="' + href('lesson/index.html') + '"><i class="fa-solid fa-arrow-left"></i> ' + K('수업 목록', 'Lessons') + '</a>';
-    h += '<div class="lv-top">' + ICON(L.icon) + '<div><h2>' + esc(T(L)) + '</h2><p>' + esc(T(L.sub)) + '</p>'
-      + '<div class="lv-meta">' + meta(L, all.length) + '</div></div></div>';
+    const g = groupOf(L);
+    h += '<div class="lv-hero c-' + colorOf(L) + '"><div class="lc-art">' + ICON(L.icon) + '<span class="lc-ord">' + orderIn(L) + '</span></div><div class="lv-ht">'
+      + (g ? '<span class="lc-grp">' + esc(T(g)) + '</span>' : '') + '<h2>' + esc(T(L)) + '</h2><p>' + esc(T(L.sub)) + '</p>'
+      + '<div class="lv-meta"><span><i class="fa-solid fa-user-graduate"></i>' + esc(T(L.grade)) + '</span><span><i class="fa-solid fa-clock"></i>' + minTxt(L.min) + '</span>'
+      + '<span><i class="fa-solid fa-images"></i>' + K('슬라이드 ' + all.length + '장', all.length + ' slides') + '</span><span><i class="fa-solid fa-id-card"></i>' + K('학생 카드 ' + L.cards.length + '장', L.cards.length + ' student cards') + '</span></div>';
     h += '<div class="lv-act">'
       + '<a class="db go" href="' + href('lesson/show.html?n=' + L.no) + '"><i class="fa-solid fa-play"></i> ' + K('발표 시작', 'Present') + '</a>'
       + '<a class="db" target="_blank" rel="noopener" href="' + classUrl(L) + '">' + K('학생 화면', 'Student page') + ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
       + '<button class="db" type="button" id="lvPlan"><i class="fa-solid fa-print"></i> ' + K('지도안 인쇄', 'Print plan') + '</button>'
-      + '<a class="db" target="_blank" rel="noopener" href="' + href('lesson/show.html?n=' + L.no + '&print=1') + '"><i class="fa-solid fa-print"></i> ' + K('슬라이드 인쇄', 'Print slides') + '</a></div>';
+      + '<a class="db" target="_blank" rel="noopener" href="' + href('lesson/show.html?n=' + L.no + '&print=1') + '"><i class="fa-solid fa-print"></i> ' + K('슬라이드 인쇄', 'Print slides') + '</a></div></div></div>';
 
     h += '<h3 class="lv-h">' + K('수업 흐름', 'Lesson flow') + '</h3><div class="lv-flow">'
       + L.phases.map((p, pi) => '<a href="#ph' + pi + '" style="flex:' + p.min + '"><b>' + esc(T(p)) + '</b><small>' + minTxt(p.min) + '</small></a>').join('') + '</div>';

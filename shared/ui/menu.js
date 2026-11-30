@@ -21,6 +21,7 @@ window.AILAB_ACTS = [
   { id: 'bg',    group: 'meet', ko: '배경 바꾸기',    en: 'New background',     href: 'ai/play.html?a=bg' },
   { id: 'cloak', group: 'meet', ko: '투명 망토',      en: 'Invisible cloak',    href: 'act/color.html?a=cloak' },
   { id: 'voice', group: 'meet', ko: 'AI 목소리',      en: 'AI voice',           href: 'act/voice.html' },
+  { id: 'detect', group: 'meet', ko: '물건 찾기',     en: 'Object finder',      href: 'act/detect.html' },
   // 가르치기
   { id: 'myai',  group: 'teach', ko: '내 AI 만들기',     en: 'Make my AI',     href: 'ai/index.html',
     pages: [{ href: 'ai/index.html', ko: '가르치기', en: 'Teach' }, { href: 'ai/test.html', ko: '시험하기', en: 'Test' }] },
