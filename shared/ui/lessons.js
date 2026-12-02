@@ -555,6 +555,41 @@
           steps: S(['순서 놀이를 눌러요.', '할 차례를 정해요.', '차례대로 해내면 성공!'],
                    ['Press Order game.', 'Set the order.', 'Do them in order to win!']) }] },
 
+    { id: 'gesture', no: 120, group: 'make', icon: 'gesture', min: 40, grade: LOW,
+      ko: '손짓으로 명령해요', en: 'Commands by gesture', sub: k('엄지 척 하면 AI가 움직여요.', 'Thumbs up, and the AI acts.'),
+      phases: [
+        ph(k('생각 열기', 'Warm-up'), 5, [title(),
+          ask(k('말없이 “좋아!”를 어떻게 전할까요?', 'How do you say “Great!” without words?'), k('엄지를 척 들어요.', 'Give a thumbs up.'))],
+          k('손짓도 말이 돼요.', 'Gestures are words, too.')),
+        ph(k('손짓 보기', 'See gestures'), 10, [join(),
+          card(1, k('카메라를 허용해 달라고 물어요. 허용을 눌러요.', 'The browser asks for the camera. Press Allow.')),
+          ask(k('AI는 엄지 척을 어떻게 알까요?', 'How does the AI know a thumbs up?'), k('손 마디 점의 모양을 봐요.', 'It looks at the shape of the hand dots.'))],
+          k('AI는 손짓 다섯 가지를 이미 알아요.', 'The AI already knows five gestures.')),
+        ph(k('손짓 명령', 'Gesture commands'), 20, [
+          steps(k('손짓 명령 만드는 차례', 'Making gesture commands'), [
+            { h: k('손 켜기', 'Hand on'), s: k('그냥 보기', 'Just look') },
+            { h: k('만약', 'If'), s: k('엄지 척이면', 'If thumbs up') },
+            { h: k('말하기', 'Say'), s: k('“좋아요!”', '“Great!”') },
+            { h: k('또 만들기', 'More'), s: k('브이 · 검지 위로', 'Victory · pointing up') }]),
+          card(2, k('지금 맞는 칩에 불이 켜져요.', 'The chip that matches now lights up.')),
+          card(3)],
+          k('손짓으로 AI 작품을 움직여요.', 'Gestures can drive an AI project.')),
+        ph(k('정리', 'Wrap-up'), 5, [
+          ask(k('손짓 명령은 어디에 쓰일까요?', 'Where could gesture commands help?'), k('말하기 힘들 때 · 멀리서 …', 'When speaking is hard, from far away …')),
+          key(k('손짓도 AI에게 주는 명령이에요.', 'A gesture is a command for the AI.'))],
+          k('손짓도 명령이에요.', 'Gestures are commands.')),
+      ],
+      cards: [
+        { n: 1, act: 'look', href: 'ai/play.html?a=look', ko: '손짓 보기', en: 'See gestures', what: k('AI가 내 손짓을 알아맞혀요.', 'The AI names your gesture.'), needs: CAM,
+          steps: S(['카메라 켜기를 눌러요.', '엄지 척 · 브이 · 검지 위로를 해 봐요.', 'AI가 지금 보는 것을 봐요.', '엄지 아래 · 사랑해도 해 봐요.'],
+                   ['Press Turn camera on.', 'Try thumbs up, victory and pointing up.', 'Look at What the AI sees now.', 'Try thumbs down and I love you too.']) },
+        { n: 2, act: 'flow', href: 'ai/play.html?a=flow', ko: '손짓 규칙', en: 'Gesture rules', what: k('“엄지 척 → 좋아요!”를 만들어요.', 'Make “thumbs up → Great!”.'), needs: CAM,
+          steps: S(['왼쪽 손 칸을 켜고 그냥 보기를 골라요.', '카메라 켜기를 눌러요.', '규칙 만들기에서 엄지 척을 골라요.', 'AI가 할 말에 “좋아요!”를 써요.', '브이 · 검지 위로 규칙도 만들어요.'],
+                   ['Turn on Hand on the left and pick Just look.', 'Press Turn camera on.', 'In Make a rule, pick Thumbs up.', 'Write “Great!” in AI says.', 'Add Victory and Pointing up rules too.']) },
+        { n: 3, act: 'flow', href: 'ai/play.html?a=flow', extra: true, ko: '손짓 순서 놀이', en: 'Gesture order game', what: k('손짓을 차례대로 해내요.', 'Do gestures in order.'), needs: CAM,
+          steps: S(['순서 놀이를 눌러요.', '엄지 척 → 브이 → 주먹 차례를 정해요.', '차례대로 해내면 성공!'],
+                   ['Press Order game.', 'Set thumbs up → victory → fist.', 'Do them in order to win!']) }] },
+
     { id: 'block', no: 116, group: 'make', icon: 'block', min: 40, grade: MID,
       ko: '블록으로 말하는 AI', en: 'Talking AI blocks', sub: k('블록을 끼워 작품을 만들어요.', 'Snap blocks to build.'),
       phases: [

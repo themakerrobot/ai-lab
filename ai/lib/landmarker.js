@@ -5,12 +5,14 @@
 // 경로는 페이지 기준 상대경로만 쓴다 (하위 경로 배포 대비).
 //
 //  · loadLandmarker('hand'|'face'|'pose') → { source, detect, close }
+//  · loadLandmarker('hand', { gesture: true }) → 손짓 인식기(gesture_recognizer.task, MediaPipe · Apache-2.0)
+//    결과에 손 마디(landmarks · worldLandmarks)가 같이 있어 손 인식 자리에 그대로 쓰고, gestures 가 더 붙는다
 //  · loadSegmenter() → 사람/배경 나누기 (놀이 화면의 배경 놀이)
 //  · delegate GPU 실패 시 CPU 로 자동 폴백한다
 //  · 소스 전환 시 이전 인스턴스의 close() 를 반드시 부른다 (메모리 정리)
 
 import {
-  FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker,
+  FilesetResolver, HandLandmarker, GestureRecognizer, FaceLandmarker, PoseLandmarker,
   ImageSegmenter, DrawingUtils,
 } from '../../shared/vendor/tasks-vision/vision_bundle.mjs';
 import { accentColor, accentRgba } from './theme.js';
@@ -23,6 +25,13 @@ const SOURCES = {
     make: (vision, base) => HandLandmarker.createFromOptions(vision, {
       baseOptions: base, runningMode: 'VIDEO', numHands: 2,
     }),
+  },
+  gesture: {
+    model: '../shared/models/gesture_recognizer.task',
+    make: (vision, base) => GestureRecognizer.createFromOptions(vision, {
+      baseOptions: base, runningMode: 'VIDEO', numHands: 2,
+    }),
+    call: 'recognizeForVideo',
   },
   face: {
     model: '../shared/models/face_landmarker.task',
@@ -46,8 +55,8 @@ export function visionFileset() {
   return visionPromise;
 }
 
-export async function loadLandmarker(source) {
-  const cfg = SOURCES[source];
+export async function loadLandmarker(source, opts) {
+  const cfg = SOURCES[source === 'hand' && opts && opts.gesture ? 'gesture' : source];
   if (!cfg) throw new Error('unknown source: ' + source);
   const vision = await visionFileset();
 
@@ -64,7 +73,7 @@ export async function loadLandmarker(source) {
   function detect(video, ts) {
     if (ts <= lastTs) ts = lastTs + 1;   // 같은 프레임 재호출 보호
     lastTs = ts;
-    return inst.detectForVideo(video, ts);
+    return inst[cfg.call || 'detectForVideo'](video, ts);
   }
 
   return {

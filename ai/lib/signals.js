@@ -2,7 +2,7 @@
 // 그냥 보기 — 가르치지 않아도 AI가 이미 아는 것들
 // ═══════════════════════════════════════════════════════════
 // 놀이에서 쓴다. 랜드마커·YAMNet 결과에서 학습 없이 바로 읽어 낸다.
-//  · 손   : 손가락 개수 (0~5)
+//  · 손   : 손가락 개수 (0~5) · 손짓 (엄지 척 · 엄지 아래 · 브이 · 검지 위로 · 사랑해 — 손짓 인식기가 있을 때)
 //  · 얼굴 : 거리(홍채 크기로 역산) · 고개 방향 · 입 벌리기 · 웃기
 //  · 몸 : 한 손 · 두 손 들기
 //  · 소리 : 박수 · 휘파람 · 말소리 · 조용함
@@ -20,6 +20,11 @@ export const SIGNALS = {
     ['f3', '손가락 3개', 'fa-hand'],
     ['f4', '손가락 4개', 'fa-hand'],
     ['f5', '손바닥 쫙', 'fa-hand'],
+    ['gThumb_Up', '엄지 척', 'fa-thumbs-up'],
+    ['gThumb_Down', '엄지 아래', 'fa-thumbs-down'],
+    ['gVictory', '브이', 'fa-hand-peace'],
+    ['gPointing_Up', '검지 위로', 'fa-hand-point-up'],
+    ['gILoveYou', '사랑해', 'fa-heart'],
   ],
   face: [
     ['shown', '얼굴이 보여요', 'fa-face-smile'],
@@ -78,8 +83,17 @@ function handSignals(result) {
   [[8, 6], [12, 10], [16, 14], [20, 18]].forEach(([tip, pip]) => {
     if (d(tip, 0) > d(pip, 0) * 1.08) fingers++;
   });
-  return { shown: true, fingers };
+  // 손짓: 손짓 인식기 결과가 있으면 첫 손의 가장 확실한 손짓 (확신 0.5 이상, None 은 없음)
+  const g = result.gestures && result.gestures[0] && result.gestures[0][0];
+  const gesture = g && g.score >= GESTURE_SCORE && g.categoryName !== 'None' ? g.categoryName : null;
+  return { shown: true, fingers, gesture };
 }
+const GESTURE_SCORE = 0.5;
+// 손짓 이름 → 화면 문구 · 아이콘 (주먹 · 손바닥은 손가락 수와 겹쳐 손가락 쪽 이름을 쓴다)
+const GESTURE_TEXT = {
+  Thumb_Up: ['엄지 척', 'fa-thumbs-up'], Thumb_Down: ['엄지 아래', 'fa-thumbs-down'], Victory: ['브이', 'fa-hand-peace'],
+  Pointing_Up: ['검지 위로', 'fa-hand-point-up'], ILoveYou: ['사랑해', 'fa-heart'],
+};
 
 // 얼굴
 //  · 거리: 사람 홍채 지름은 약 11.7mm 로 거의 일정하다 → 화면상 홍채 크기로
@@ -159,6 +173,7 @@ export function sigMatch(source, want, s) {
   if (want === 'shown') return true;
   if (source === 'hand') {
     if (want[0] === 'f') return s.fingers === Number(want.slice(1));
+    if (want[0] === 'g') return s.gesture === want.slice(1);
     return false;
   }
   if (source === 'face') {
@@ -199,6 +214,7 @@ export function describe(src, s) {
   }
   if (!s || !s.shown) return { text: '안 보여요', icon: 'fa-eye-slash', on: false };
   if (src === 'hand') {
+    if (s.gesture && GESTURE_TEXT[s.gesture]) return { text: GESTURE_TEXT[s.gesture][0], icon: GESTURE_TEXT[s.gesture][1], on: true };
     if (s.fingers === 0) return { text: '주먹', icon: 'fa-hand-fist', on: true };
     if (s.fingers === 5) return { text: '손바닥 쫙', icon: 'fa-hand', on: true };
     return { text: '손가락 N개'.replace('N', s.fingers), icon: s.fingers === 2 ? 'fa-hand-peace' : 'fa-hand', on: true };

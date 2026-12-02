@@ -115,7 +115,7 @@ function ensureEngine(src) {
     return;
   }
   if (src === 'sound' || lms[src] || lmPending[src]) return;
-  lmPending[src] = loadLandmarker(src)
+  lmPending[src] = loadLandmarker(src, { gesture: src === 'hand' })   // 손은 손짓(👍 ✌️ ☝️)까지 아는 인식기
     .then(l => { lms[src] = l; })
     .catch(e => { console.error(e); toast(T('불러오지 못했어요. 새로고침해 주세요')); })
     .finally(() => { lmPending[src] = null; setEngine(); });

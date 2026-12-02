@@ -6,6 +6,7 @@
 // viewBox 는 전부 0 0 76 54.
 
 window.AILAB_ICONS = {
+  gesture: '<path class="ln" d="M24 50 V30 Q24 26 28 26 H32 L36 10 Q38 5 42 7 Q45 9 44 14 L42 24 H52 Q57 24 56 29 L53 45 Q52 50 47 50 Z M24 30 H16 V50 H24"/><g class="ac thin"><path d="M60 10 L66 6 M62 18 H70 M60 26 L66 30"/></g>',
   face: '<ellipse class="ln" cx="38" cy="27" rx="18" ry="22"/><g class="dot"><circle cx="31" cy="22" r="2.2"/><circle cx="45" cy="22" r="2.2"/><circle cx="38" cy="29" r="1.8"/></g><path class="ac" d="M30 35 Q38 42 46 35"/><g class="dot soft2"><circle cx="21" cy="27" r="1.5"/><circle cx="55" cy="27" r="1.5"/><circle cx="38" cy="6" r="1.5"/><circle cx="25" cy="41" r="1.5"/><circle cx="51" cy="41" r="1.5"/></g>',
   sure: '<path class="ln" d="M10 46 A28 28 0 0 1 66 46"/><path class="ln thin" d="M15 32 L19 34 M26 21 L28 25 M38 17 V21 M50 21 L48 25 M61 32 L57 34"/><path class="ac" d="M38 46 L55 26"/><circle class="dot" cx="38" cy="46" r="3.2"/><path class="pen-red-line" d="M10 46 A28 28 0 0 1 24 22"/>',
   detect: '<rect class="ac" x="8" y="12" width="34" height="34" rx="1"/><rect class="dot" x="8" y="6" width="18" height="6"/><path class="ln" d="M17 22 H31 V36 Q31 41 26 41 H22 Q17 41 17 36 Z M31 26 Q36 26 36 30.5 Q36 34 31 34"/><circle class="ln" cx="57" cy="27" r="9"/><path class="ln" d="M63.5 33.5 L72 42"/>',
